@@ -46,7 +46,7 @@ h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:26px;margi
 button{font:inherit;font-weight:900;border:0;border-radius:12px;color:#1b1208;padding:11px 14px;cursor:pointer;
   background:linear-gradient(180deg,var(--g1),var(--g2));box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
 button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-button:disabled{opacity:.38;cursor:default}
+button:disabled{opacity:.4;filter:grayscale(1);cursor:default}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .row button{flex:1}
 .shop{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0}
@@ -103,7 +103,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 const Z=-1e18,MAX=5000,GOAL=308.25,EF=0.1,CG=0.22;
 const add=(a,b)=>a<-1e17?b:b<-1e17?a:Math.max(a,b)+Math.log10(1+Math.pow(10,Math.min(a,b)-Math.max(a,b)));
 const sub=(a,b)=>b<-1e17?a:a<=b?Z:a+Math.log10(1-Math.pow(10,b-a));
-const fmt=L=>{if(L<-1e17)return'0';if(L<6)return Math.round(Math.pow(10,L)).toLocaleString();const e=Math.floor(L);return Math.pow(10,L-e).toFixed(2)+'e'+e};
+const fmt=(L,up)=>{if(L<-1e17)return'0';if(L<6)return(up?Math.ceil(Math.pow(10,L)-1e-6):Math.floor(Math.pow(10,L)+1e-6)).toLocaleString();const e=Math.floor(L);return Math.pow(10,L-e).toFixed(2)+'e'+e};
 const U=n=>n<2?0:308*Math.pow(2,n-2);
 const th=['多次元','全宇宙','次元の壁','物理定数','概念','境界侵食','特異点','絶対領域','神話創成','虚無','超超越'];
 const names=n=>n==1?['スコップ強化','従業員','買取屋強化']:n==2?['e308スコップ','e308従業員','e308買取屋']:n==3?['ビッグバン・スコップ','銀河従業員','ブラックホール買取屋']:th[n-4]?[th[n-4]+'スコップ',th[n-4]+'従業員',th[n-4]+'買取屋']:['?','?','?'];
@@ -149,10 +149,10 @@ $('disc').addEventListener('pointerdown',e=>click(e.clientX,e.clientY));
 $('disc').addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();const r=$('disc').getBoundingClientRect();click(r.left+r.width/2,r.top+r.height/2)}});
 $('sell').onclick=()=>{sell();render()};
 $('next').onclick=()=>{s.ch++;s.money=U(s.ch);s.fos=Z;s.lv=[0,0,0];initStars();buildShops();render();toast('第'+s.ch+'章へ！ 世界の色が変わった')};
-function buy(i){while(s.lv[i]<MAX&&s.money>=cost(i)){s.money=sub(s.money,cost(i));s.lv[i]++}render()}
+function buy(i){while(s.lv[i]<MAX&&s.money>=cost(i)-1e-9){s.money=sub(s.money,cost(i));s.lv[i]++}render()}
 function buildShops(){
-  $('shops').innerHTML=names(s.ch).map((t,i)=>'<div class="card shop"><div class="ic">'+ICONS[i]+'</div><div class="inf"><b id="n'+i+'"></b><small id="d'+i+'"></small><div class="aff"><i id="a'+i+'"></i></div></div><button id="b'+i+'">買う</button></div>').join('');
-  names(s.ch).forEach((_,i)=>$('b'+i).onclick=()=>buy(i));
+  $('shops').innerHTML=names(s.ch).map((t,i)=>'<div class="card shop"><div class="ic">'+ICONS[i]+'</div><div class="inf"><b id="n'+i+'"></b><small id="d'+i+'"></small><div class="aff"><i id="a'+i+'"></i></div></div><button id="sb'+i+'">買う</button></div>').join('');
+  names(s.ch).forEach((_,i)=>$('sb'+i).onclick=()=>buy(i));
 }
 function render(){
   const n=names(s.ch),ud=unit();
@@ -171,9 +171,9 @@ function render(){
     let nm=t;if(s.ch==1&&i==1)nm=['バイト','考古学者','重機'][Math.min(2,Math.floor(s.lv[1]/100))]+'を雇う';
     const c=cost(i);
     $('n'+i).textContent=nm+'  Lv.'+s.lv[i]+(s.lv[i]>=MAX?'（MAX）':'');
-    $('d'+i).textContent=['発掘量','自動発掘','売値'][i]+' ×1.26 / Lv ／ 価格 '+fmt(c);
-    $('a'+i).style.width=(s.money>=c?100:Math.max(0,100-(c-s.money)*25))+'%';
-    $('b'+i).disabled=s.lv[i]>=MAX||s.money<c;
+    $('d'+i).textContent=['発掘量','自動発掘','売値'][i]+' ×1.26 / Lv ／ 価格 '+fmt(c,1);
+    $('a'+i).style.width=(s.money>=c-1e-9?100:Math.max(0,100-(c-s.money)*25))+'%';
+    $('sb'+i).disabled=s.lv[i]>=MAX||s.money<c-1e-9;
   });
 }
 function tick(now){
@@ -181,7 +181,7 @@ function tick(now){
   if(auto()>Z){s.fos=add(s.fos,auto()+Math.log10(dt));progress(0.02*dt);if(Math.random()<5e-5)ammonite()}
   if(s.sale>0)s.sale=Math.max(0,s.sale-dt);
   sell();ang+=dt*(8+s.depth*2);$('spin').setAttribute('transform','rotate('+ang+' 120 120)');
-  drawBg(now);drawFx(dt);render();requestAnimationFrame(tick);
+  drawBg(now);drawFx(dt);if(!(now-(tick.r||0)<100)){tick.r=now;render()}requestAnimationFrame(tick);
 }
 setInterval(()=>{try{localStorage.setItem('fossil-rev',JSON.stringify(s))}catch(e){}},5000);
 resize();buildShops();render();requestAnimationFrame(tick);
