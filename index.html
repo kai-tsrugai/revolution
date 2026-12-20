@@ -64,6 +64,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:rgba(10,12,18,.92);border:1px solid var(--gold);color:#ffe9a8;padding:10px 16px;border-radius:12px;font-weight:900;font-size:14px;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.on{opacity:1}
+#off{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:20px}#off.on{display:flex}
+#off .card{max-width:340px;width:100%;padding:22px;text-align:center;background:rgba(20,24,32,.94)}
+#off h2{margin:0 0 6px;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px}
+#off p{margin:0;color:var(--sub);font-size:13px}
+#offG{font-family:"Dela Gothic One",sans-serif;font-size:30px;color:var(--gold);word-break:break-all;margin:10px 0 14px}
 @media (prefers-reduced-motion:reduce){.rays,#sale:not(:empty),.atx{animation:none}}
 </style>
 </head>
@@ -98,6 +103,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="shops"></div>
 </main>
 <div id="amm"><div class="rays"></div><div class="atx"><span>🐚</span>アセンション<br>アンモナイト！</div></div>
+<div id="off"><div class="card"><h2>おかえりなさい！</h2><p>不在の <b id="offT"></b> のあいだ、従業員が掘り続けました</p><div id="offG"></div><button id="offB" style="width:100%">受け取る</button><p style="margin-top:8px">オフライン報酬は最大12時間分です</p></div></div>
 <div id="toast"></div>
 <script>
 const Z=-1e18,MAX=5000,GOAL=308.25,EF=0.1,CG=0.22;
@@ -183,8 +189,20 @@ function tick(now){
   sell();ang+=dt*(8+s.depth*2);$('spin').setAttribute('transform','rotate('+ang+' 120 120)');
   drawBg(now);drawFx(dt);if(!(now-(tick.r||0)<100)){tick.r=now;render()}requestAnimationFrame(tick);
 }
-setInterval(()=>{try{localStorage.setItem('fossil-rev',JSON.stringify(s))}catch(e){}},5000);
-resize();buildShops();render();requestAnimationFrame(tick);
+function save(f){if(!document.hidden||f)s.t=Date.now();try{localStorage.setItem('fossil-rev',JSON.stringify(s))}catch(e){}}
+function claimOffline(){
+  const sec=Math.min((Date.now()-(s.t||Date.now()))/1000,43200);s.t=Date.now();
+  if(sec<60||auto()<=Z)return;
+  const gl=auto()+Math.log10(sec)+sellL();
+  s.money=add(s.money,gl);
+  const m=Math.floor(sec/60),h=Math.floor(m/60);
+  $('offT').textContent=(h?h+'時間':'')+(m%60)+'分';$('offG').textContent='+'+fmt(gl);$('off').classList.add('on');
+}
+$('offB').onclick=()=>$('off').classList.remove('on');
+setInterval(()=>save(),5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true);else claimOffline()});
+addEventListener('pagehide',()=>save(true));
+resize();buildShops();claimOffline();render();requestAnimationFrame(tick);
 </script>
 </body>
 </html>
