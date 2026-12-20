@@ -184,7 +184,7 @@ function render(){
 }
 function tick(now){
   const dt=Math.min((now-last)/1000,1);last=now;
-  if(auto()>Z){s.fos=add(s.fos,auto()+Math.log10(dt));progress(0.02*dt);if(Math.random()<5e-5)ammonite()}
+  if(auto()>Z){s.fos=add(s.fos,auto()+Math.log10(dt));progress(0.02*dt);if(Math.random()<1e-4*dt)ammonite()}
   if(s.sale>0)s.sale=Math.max(0,s.sale-dt);
   sell();ang+=dt*(8+s.depth*2);$('spin').setAttribute('transform','rotate('+ang+' 120 120)');
   drawBg(now);drawFx(dt);if(!(now-(tick.r||0)<100)){tick.r=now;render()}requestAnimationFrame(tick);
