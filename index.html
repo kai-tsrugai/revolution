@@ -70,6 +70,33 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #off p{margin:0;color:var(--sub);font-size:13px}
 #offG{font-family:"Dela Gothic One",sans-serif;font-size:30px;color:var(--gold);word-break:break-all;margin:10px 0 14px}
 @media (prefers-reduced-motion:reduce){.rays,#sale:not(:empty),.atx{animation:none}}
+/* ゲームの制作者 ボタン・カード */
+.creator-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:0 0 12px;padding:8px 12px;
+  border-radius:999px;color:#fff;font-size:14px;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  background:linear-gradient(135deg,#5fc9b3,#2f9e86);box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.creator-btn img{width:26px;height:26px;border-radius:50%;background:#fffdf6;border:2px solid #fff;object-fit:cover;flex:none}
+#creator{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.68);
+  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#creator.on{display:flex}
+#creator .c-card{width:100%;max-width:400px;margin:auto 0;background:rgba(22,26,34,.97);border:2px solid #2f9e86;border-radius:20px;
+  padding:14px 14px 12px;box-shadow:0 12px 32px rgba(0,0,0,.6),0 0 0 4px rgba(47,158,134,.18);animation:cpop .22s ease-out}
+@keyframes cpop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.c-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.c-head h2{margin:0;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:19px;color:#ffe9a8;letter-spacing:.03em}
+.c-x{flex:none;width:36px;height:36px;padding:0;border-radius:50%;font-size:20px;line-height:1;color:#f3ecd9;
+  background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.c-logo{display:block;width:172px;height:172px;margin:4px auto 10px;border-radius:18px;border:2px solid #9fe0d1;background:#fffdf6}
+.c-sec{margin-bottom:8px;text-align:left;background:rgba(95,201,179,.1);border:1px solid rgba(95,201,179,.22);border-radius:12px;padding:8px 10px}
+.c-sec h3{margin:0 0 4px;font-size:13px;font-weight:900;color:#8fe3d0}
+.c-sec p{margin:0;font-size:12.5px;line-height:1.6;color:#d9d4c7}
+.c-sec strong{color:#ffe9a8}
+.c-link{display:block;font-size:13px;font-weight:900;text-decoration:none;text-align:center;color:#1b1208;
+  background:linear-gradient(180deg,#8fe3d0,#4fbfa6);border-radius:10px;padding:8px 10px;margin:6px 0;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.c-link.cur{color:#8fe3d0;background:rgba(255,255,255,.07);border:1px dashed rgba(143,227,208,.55);box-shadow:none}
+.c-mail{color:var(--gold);font-weight:900;word-break:break-all}
+.c-foot{margin-top:4px;text-align:center;font-size:11px;color:#8b939a}
+@media (prefers-reduced-motion:reduce){#creator .c-card{animation:none}}
+
 </style>
 </head>
 <body>
@@ -77,6 +104,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <main>
 <h1>化石レボリューション</h1>
 <div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span></div>
+<button id="creatorBtn" class="creator-btn" type="button" aria-haspopup="dialog" aria-controls="creator"><img src="images/soramaru_games_logo.png" alt="" width="26" height="26" aria-hidden="true"><span>🎨 ゲームの制作者</span></button>
 <div class="card hero"><small id="cur"></small><div id="money"></div></div>
 <div class="stats">
   <div class="card stat"><small>🦴 化石</small><b id="fos"></b></div>
@@ -104,6 +132,32 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </main>
 <div id="amm"><div class="rays"></div><div class="atx"><span>🐚</span>アセンション<br>アンモナイト！</div></div>
 <div id="off"><div class="card"><h2>おかえりなさい！</h2><p>不在の <b id="offT"></b> のあいだ、従業員が掘り続けました</p><div id="offG"></div><button id="offB" style="width:100%">受け取る</button><p style="margin-top:8px">オフライン報酬は最大12時間分です</p></div></div>
+<div id="creator" role="dialog" aria-modal="true" aria-labelledby="creatorTitle" aria-hidden="true">
+<div class="c-card">
+<div class="c-head"><h2 id="creatorTitle">🎨 ゲームの制作者</h2><button class="c-x" id="creatorX" type="button" aria-label="閉じる">×</button></div>
+<img class="c-logo" src="images/soramaru_games_logo.png" alt="そらまるゲームズのロゴ" width="384" height="384">
+<div class="c-sec">
+<h3>👦 そらまる（小学5年生）</h3>
+<p>小学5年生です。ゲームづくりが大すきで、AI（人工知能）といっしょに、ゲーム・お話・音楽を作っています。</p>
+</div>
+<div class="c-sec">
+<h3>🎮 そらまるゲームズ（3つのゲーム）</h3>
+<a class="c-link" href="https://kai-tsrugai.github.io/coffeesort-game/" target="_blank" rel="noopener noreferrer">☕ Roasters Sort</a>
+<a class="c-link" href="https://kai-tsrugai.github.io/anoyonomadoguti/" target="_blank" rel="noopener noreferrer">👻 あの世の窓口</a>
+<div class="c-link cur">🦴 化石レボリューション（このゲーム）</div>
+<p>この3つのゲームをまとめて「そらまるゲームズ」とよんでいます。</p>
+</div>
+<div class="c-sec">
+<h3>🤖 プログラム生成は AI</h3>
+<p>このゲームのプログラムは、<strong>AI（Cue の AI）</strong>が生成したものです。アイデアや「こんな機能がほしい」という相談をしながら、そらまるが AI といっしょに作りました。</p>
+</div>
+<div class="c-sec">
+<h3>✉️ お問い合わせ</h3>
+<p><a class="c-mail" href="mailto:soramarugames@bot.cue.im">soramarugames@bot.cue.im</a></p>
+</div>
+<div class="c-foot">🎨 そらまるゲームズ ・ ゲームの制作者紹介</div>
+</div>
+</div>
 <div id="toast"></div>
 <script>
 const Z=-1e18,MAX=5000,GOAL=308.25,EF=0.1,CG=0.22;
@@ -203,6 +257,15 @@ setInterval(()=>save(),5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true);else claimOffline()});
 addEventListener('pagehide',()=>save(true));
 resize();buildShops();claimOffline();render();requestAnimationFrame(tick);
+// ---- ゲームの制作者カード ----
+const creatorEl=$('creator');
+function openCreator(){creatorEl.classList.add('on');creatorEl.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeCreator(){creatorEl.classList.remove('on');creatorEl.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$('creatorBtn').onclick=openCreator;
+$('creatorX').onclick=closeCreator;
+creatorEl.addEventListener('click',e=>{if(e.target===creatorEl)closeCreator()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&creatorEl.classList.contains('on'))closeCreator()});
+
 </script>
 </body>
 </html>
