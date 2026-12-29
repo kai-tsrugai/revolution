@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>化石レボリューション</title>
-<meta name="claude:search" content="回転する地層ディスクをタップして化石を掘り、買取屋で売って強化する放置系インクリメンタルゲーム。砂しぶきや星空の演出つきで、章が進むほど世界の色が変わる。数字はe表記で1e1261568まで膨らむ全14章。クリッカーや放置ゲーに近い。">
+<meta name="claude:search" content="回転する地層ディスクをタップして化石を掘り、買取屋で売って強化する放置系インクリメンタルゲーム。砂しぶきや星空の演出つきで、章が進むほど世界の色が変わる。化石図鑑、きょうりゅうの骨格発掘イベント、毎日のミッション、効果音とBGMつき。数字はe表記で1e1261568まで膨らむ全14章。クリッカーや放置ゲーに近い。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">
 <style>
@@ -34,7 +34,7 @@ h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:26px;margi
 .goal{margin:12px 2px 0;font-size:12px;color:var(--sub)}
 .bar{height:10px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--g2),var(--gold))}
-.stage{position:relative;width:min(290px,80vw);aspect-ratio:1;margin:14px auto 6px}
+.stage{position:relative;width:min(290px,80vw);aspect-ratio:1;margin:8px auto 6px}
 #disc{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
   transition:transform .07s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 0 26px hsl(var(--h) 90% 55% / .45))}
 #disc.hit{transform:scale(.94)}
@@ -62,9 +62,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .atx{position:relative;text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:clamp(24px,8vw,40px);color:#fff6cf;text-shadow:0 0 18px #f5a800,0 3px 0 #8a5a00;animation:pop .6s ease-out}
 .atx span{display:block;font-size:min(34vw,150px);line-height:1}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:rgba(10,12,18,.92);border:1px solid var(--gold);color:#ffe9a8;padding:10px 16px;border-radius:12px;font-weight:900;font-size:14px;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:rgba(10,12,18,.94);border:1px solid var(--gold);color:#ffe9a8;padding:10px 16px;border-radius:12px;font-weight:900;font-size:14px;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.on{opacity:1}
-#off{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:20px}#off.on{display:flex}
+#off{position:fixed;inset:0;z-index:68;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:20px}#off.on{display:flex}
 #off .card{max-width:340px;width:100%;padding:22px;text-align:center;background:rgba(20,24,32,.94)}
 #off h2{margin:0 0 6px;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px}
 #off p{margin:0;color:var(--sub);font-size:13px}
@@ -96,14 +96,94 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .c-mail{color:var(--gold);font-weight:900;word-break:break-all}
 .c-foot{margin-top:4px;text-align:center;font-size:11px;color:#8b939a}
 @media (prefers-reduced-motion:reduce){#creator .c-card{animation:none}}
-
+/* ==== 追加機能（化石図鑑・骨格イベント・ミッション・音） ==== */
+.badge.snd{margin-left:auto;color:var(--ink);font-family:inherit;font-size:12px;font-weight:900;padding:4px 10px;line-height:1.5;cursor:pointer;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.badge.snd.off{opacity:.55}
+.nav2{display:flex;gap:8px;margin:10px 0 8px}
+.nav2 button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px;font-size:13px;line-height:1.2;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.06));color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.15)}
+.nav2 button .cnt{font-size:11px;font-weight:900;color:var(--gold);background:rgba(0,0,0,.28);border-radius:999px;padding:1px 7px}
+.nav2 button.ready{background:linear-gradient(180deg,#ffe08a,#f0a93a);color:#2a1600;animation:glowp 1.1s ease-in-out infinite}
+.nav2 button.ready .cnt{background:rgba(0,0,0,.18);color:#2a1600}
+@keyframes glowp{50%{filter:brightness(1.14);box-shadow:0 2px 0 rgba(0,0,0,.3),0 0 14px rgba(255,209,102,.6)}}
+.skel{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 4px;padding:7px 10px;border-radius:12px;text-align:left;font-size:12.5px;line-height:1.25;color:var(--ink);
+  background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)}
+.skel .se{font-size:21px;flex:none;line-height:1}
+.skel .si{flex:1;min-width:0}
+.skel .si b{display:block;font-weight:900;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skel .sb{display:block;height:6px;background:rgba(0,0,0,.32);border-radius:3px;overflow:hidden;margin-top:4px}
+.skel .sb i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--g2),var(--gold))}
+.skel .sp{flex:none;font-weight:900;font-size:13px;color:var(--gold)}
+.skel.on{background:linear-gradient(135deg,rgba(255,209,102,.3),rgba(255,150,60,.14));box-shadow:inset 0 0 0 1.5px rgba(255,209,102,.75),0 0 16px rgba(255,190,80,.22);animation:skpulse 1.4s ease-in-out infinite}
+@keyframes skpulse{50%{filter:brightness(1.16)}}
+#found{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));z-index:78;display:flex;align-items:center;gap:9px;max-width:92vw;
+  padding:8px 14px 8px 10px;border-radius:14px;background:rgba(18,22,30,.96);border:2px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 18px rgba(255,200,80,.3);
+  transform:translate(-50%,-140%);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.2,1.5,.45,1),opacity .3s}
+#found.on{transform:translate(-50%,0);opacity:1}
+#found .fe{font-size:30px;line-height:1;flex:none;filter:drop-shadow(0 0 6px rgba(255,220,130,.7))}
+#found .ft{min-width:0;text-align:left}
+#found .ft b{display:block;font-size:13.5px;color:#ffe9a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#found .ft small{display:block;font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal{position:fixed;inset:0;z-index:66;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.68);
+  padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal.on{display:flex}
+.m-card{width:100%;max-width:400px;margin:auto 0;background:rgba(22,26,34,.975);border:2px solid rgba(255,209,102,.55);border-radius:20px;
+  padding:12px;box-shadow:0 12px 32px rgba(0,0,0,.6),0 0 0 4px rgba(255,209,102,.08);animation:cpop .22s ease-out}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.m-head h2{margin:0;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:19px;color:#ffe9a8;letter-spacing:.02em}
+.m-title-big{margin:2px 0 4px;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;color:#ffe9a8}
+.m-note{margin:9px 0 0;font-size:11.5px;line-height:1.6;color:var(--sub)}
+.m-wide{width:100%;margin-top:10px}
+.dex-top{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--sub);margin:0 2px 8px}
+.dex-top b{color:var(--gold);font-size:13px}
+.dex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dx{position:relative;padding:8px 3px 6px;border-radius:12px;text-align:center;color:var(--ink);background:rgba(255,255,255,.06);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);cursor:pointer;-webkit-tap-highlight-color:transparent;font-weight:900}
+.dx:active{transform:scale(.96)}
+.dx .e{display:block;font-size:29px;line-height:1.15}
+.dx .n{display:block;font-size:10.5px;margin-top:2px;line-height:1.25;word-break:break-all}
+.dx .c{position:absolute;right:4px;top:3px;font-size:9.5px;font-weight:900;color:#ffe9a8;background:rgba(0,0,0,.42);border-radius:6px;padding:0 4px;line-height:1.5}
+.dx.r1{box-shadow:inset 0 0 0 1.5px rgba(111,211,255,.6)}
+.dx.r2{box-shadow:inset 0 0 0 1.5px rgba(197,139,255,.65)}
+.dx.r3{box-shadow:inset 0 0 0 1.5px rgba(255,209,102,.9),0 0 10px rgba(255,209,102,.25)}
+.dx.no{opacity:.5}
+.dx.no .e{filter:grayscale(1) brightness(.55)}
+.dx.sel{outline:2.5px solid var(--gold);outline-offset:1px}
+.dex-det{margin-top:9px;padding:9px 10px;border-radius:12px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.25);min-height:60px;font-size:12.5px;line-height:1.6}
+.dex-det b{color:#ffe9a8;font-size:14px}
+.dex-det .rr{display:inline-block;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;margin-left:5px;color:#1b1208;vertical-align:1px}
+.dex-det small{color:var(--sub);font-size:11px}
+.ms{display:flex;gap:8px;align-items:center;padding:9px 9px;margin:7px 0;border-radius:13px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)}
+.ms .me{font-size:24px;flex:none;width:32px;text-align:center}
+.ms .mi{flex:1;min-width:0}
+.ms .mi b{display:block;font-size:13.5px}
+.ms .mi small{display:block;font-size:11px;color:var(--sub);line-height:1.45}
+.ms .mb{height:7px;background:rgba(0,0,0,.32);border-radius:4px;overflow:hidden;margin:4px 0 2px}
+.ms .mb i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--g2),var(--gold))}
+.ms button{flex:none;min-width:78px;padding:8px 6px;font-size:12px;border-radius:10px}
+.ms.done{background:rgba(255,209,102,.12);box-shadow:inset 0 0 0 1.5px rgba(255,209,102,.55)}
+.ms.got{opacity:.55}
+.sk-art{display:block;width:100%;max-width:340px;margin:2px auto 6px;height:auto}
+.sk-art .bone{opacity:.18;transition:opacity .35s}
+.sk-art .bone.on{opacity:1;filter:drop-shadow(0 0 4px rgba(255,200,80,.55))}
+.sk-art .bone *{fill:#ffe2a0;stroke:#fff3c4;stroke-linecap:round;stroke-linejoin:round}
+.sk-art .ln{fill:none !important}
+.sk-art .sw9{stroke-width:10}.sk-art .sw8{stroke-width:9}.sk-art .sw6{stroke-width:7}.sk-art .sw4{stroke-width:4}
+.sk-art .hole{fill:#2a1d12 !important;stroke:#fff3c4;stroke-width:2}
+.sk-bar{height:12px;background:rgba(0,0,0,.35);border-radius:6px;overflow:hidden;margin:4px 2px 6px}
+.sk-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--g2),var(--gold))}
+.sk-pct{text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:26px;color:var(--gold)}
+.sk-txt{text-align:center;font-size:12.5px;line-height:1.65;color:#e6dfcd;margin:4px 2px 0}
+.sk-txt b{color:var(--gold)}
+.skd-rew{margin:6px 0 2px;text-align:left;font-size:13px;line-height:1.7}
+.skd-rew div{padding:6px 10px;margin:5px 0;border-radius:10px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.28)}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas><canvas id="fx"></canvas>
 <main>
 <h1>化石レボリューション</h1>
-<div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span></div>
+<div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span><button class="badge snd" id="sndBtn" type="button" aria-pressed="true" aria-label="音のオン・オフ">🎵 音ON</button></div>
 <button id="creatorBtn" class="creator-btn" type="button" aria-haspopup="dialog" aria-controls="creator"><img src="images/soramaru_games_logo.png" alt="" width="26" height="26" aria-hidden="true"><span>🎨 ゲームの制作者</span></button>
 <div class="card hero"><small id="cur"></small><div id="money"></div></div>
 <div class="stats">
@@ -112,6 +192,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="card stat"><small>👷 自動 / 秒</small><b id="aps"></b></div>
 </div>
 <div class="goal"><span id="goalT"></span><div class="bar"><i id="goalB"></i></div></div>
+<div class="nav2">
+<button id="dexBtn" type="button" aria-haspopup="dialog" aria-controls="dex"><span>📖 化石図鑑</span><span class="cnt" id="dexCnt">0/13</span></button>
+<button id="misBtn" type="button" aria-haspopup="dialog" aria-controls="mis"><span>📅 ミッション</span><span class="cnt" id="misCnt">0/3</span></button>
+</div>
+<button id="skel" class="skel" type="button" aria-haspopup="dialog" aria-controls="skm"><span class="se">🦕</span><span class="si"><b id="skelT"></b><span class="sb"><i id="skelB"></i></span></span><span class="sp" id="skelP"></span></button>
 <div class="stage">
 <svg id="disc" viewBox="0 0 240 240" role="button" tabindex="0" aria-label="砂を掘る">
   <defs><radialGradient id="sh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
@@ -158,6 +243,42 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="c-foot">🎨 そらまるゲームズ ・ ゲームの制作者紹介</div>
 </div>
 </div>
+<div id="dex" class="modal" role="dialog" aria-modal="true" aria-labelledby="dexTitle" aria-hidden="true">
+<div class="m-card">
+<div class="m-head"><h2 id="dexTitle">📖 化石図鑑</h2><button class="c-x" type="button" data-close="dex" aria-label="閉じる">×</button></div>
+<div class="dex-top"><span>はっけん <b id="dexCntT">0 / 13</b></span><span>発掘量ボーナス <b id="dexBon">×1.00</b></span></div>
+<div class="dex-grid" id="dexGrid"></div>
+<div class="dex-det" id="dexDet"></div>
+<p class="m-note">💡 はじめて見つけた化石は 図鑑にのって、発掘量がアップ！ 同じ化石を 見つけなおすと おまけボーナスも ふえるよ。化石は 発掘中に たまに 見つかるよ。</p>
+</div>
+</div>
+<div id="mis" class="modal" role="dialog" aria-modal="true" aria-labelledby="misTitle" aria-hidden="true">
+<div class="m-card">
+<div class="m-head"><h2 id="misTitle">📅 きょうのミッション</h2><button class="c-x" type="button" data-close="mis" aria-label="閉じる">×</button></div>
+<p class="m-note" style="margin:0 0 4px">まい日 0時（よる12時）に あたらしいミッションに かわるよ。</p>
+<div id="misList"></div>
+</div>
+</div>
+<div id="skm" class="modal" role="dialog" aria-modal="true" aria-labelledby="skmTitle" aria-hidden="true">
+<div class="m-card">
+<div class="m-head"><h2 id="skmTitle">🦕 きょうりゅうの骨格</h2><button class="c-x" type="button" data-close="skm" aria-label="閉じる">×</button></div>
+<div id="skmArt"></div>
+<div class="sk-bar"><i id="skmBar"></i></div>
+<div class="sk-pct" id="skmPct">—</div>
+<p class="sk-txt" id="skmTxt"></p>
+<p class="m-note" style="text-align:center">これまでに <b id="skmN" style="color:var(--gold)">0</b>回 かんせい！</p>
+<button class="m-wide" type="button" data-close="skm">とじる</button>
+</div>
+</div>
+<div id="skdone" class="modal" role="dialog" aria-modal="true" aria-labelledby="skdTitle" aria-hidden="true">
+<div class="m-card" style="text-align:center">
+<h2 id="skdTitle" class="m-title-big">🎉 骨格 かんせい！</h2>
+<div id="skdArt"></div>
+<div class="skd-rew" id="skdRew"></div>
+<button class="m-wide" type="button" data-close="skdone">やったー！</button>
+</div>
+</div>
+<div id="found" aria-live="polite"><span class="fe" id="foundE">🪲</span><span class="ft"><b id="foundN"></b><small id="foundS"></small></span></div>
 <div id="toast"></div>
 <script>
 const Z=-1e18,MAX=5000,GOAL=308.25,EF=0.1,CG=0.22;
@@ -172,12 +293,180 @@ let s={ch:1,money:Z,fos:Z,lv:[0,0,0],prog:0,depth:0,sale:0},ang=0,last=performan
 try{const o=JSON.parse(localStorage.getItem('fossil-rev'));if(o&&o.lv)s=o}catch(e){}
 const $=id=>document.getElementById(id);
 const unit=()=>U(s.ch),hue=()=>(30+(s.ch-1)*25)%360;
+
+// ================= 化石図鑑 =================
+// r: 0=ふつう 1=レア 2=スーパーレア 3=でんせつ ／ w: 出やすさの重み
+const FOSSILS=[
+ {id:'trilo',n:'三葉虫',e:'🪲',r:0,w:50,d:'3億年以上も前の海にいた、むかしの生きもの。まるい目がかわいい！'},
+ {id:'ammo',n:'アンモナイト',e:'🐚',r:0,w:50,d:'くるくる巻いた貝のなかま。大むかしの海の王者だったよ。'},
+ {id:'leaf',n:'植物の葉っぱ',e:'🌿',r:0,w:50,d:'大むかしのシダの葉。石にうつったまま、のこっていたよ。'},
+ {id:'tooth',n:'恐竜の歯',e:'🦷',r:0,w:50,d:'小さな恐竜の歯。するどくて、お肉をかむのがとくいだった。'},
+ {id:'bone',n:'恐竜の骨',e:'🦴',r:1,w:20,d:'からだの骨のかけら。ずっしり重くて、がっしりしている。'},
+ {id:'shark',n:'サメの歯',e:'🦈',r:1,w:20,d:'大むかしのサメの歯。何度も生えかわるんだって。'},
+ {id:'crin',n:'ウミユリ',e:'🌺',r:1,w:20,d:'花みたいに見えるけど、じつは海の生きものなんだ。'},
+ {id:'turtle',n:'カメのこうら',e:'🐢',r:1,w:20,d:'石みたいにかたくなった、むかしのカメのこうら。'},
+ {id:'ptero',n:'翼竜の骨',e:'🪽',r:2,w:6,d:'空を飛んでいた翼竜の、うすくてかるい骨。'},
+ {id:'egg',n:'恐竜のたまご',e:'🥚',r:2,w:6,d:'赤ちゃんが入っていたのかな？ そっとしまっておこう。'},
+ {id:'feather',n:'羽毛の化石',e:'🪶',r:2,w:6,d:'ふわふわの羽が石にのこった、めずらしい化石だよ。'},
+ {id:'trex',n:'ティラノの歯',e:'🦖',r:3,w:1,d:'王さま級の恐竜の歯！ バナナくらいの大きさがあるよ。'},
+ {id:'opal',n:'アンモライト',e:'💎',r:3,w:1,d:'にじ色に光る、宝石みたいなアンモナイト。ぜつめつ級のレア！'}
+];
+const RAR=[{n:'ふつう',c:'#d9b98a',b:.05},{n:'レア',c:'#6fd3ff',b:.10},{n:'スーパーレア',c:'#c58bff',b:.20},{n:'でんせつ',c:'#ffd166',b:.40}];
+const FW=FOSSILS.reduce((a,f)=>a+f.w,0);
+const RARE_CHANCE=.018;
+function colBonus(){let b=0;for(const f of FOSSILS){const c=s.col[f.id]||0;if(c>0)b+=RAR[f.r].b+Math.min(c-1,10)*.01}return b}
+const colLog=()=>Math.log10(1+colBonus());
+const dexCount=()=>FOSSILS.filter(f=>s.col[f.id]>0).length;
+function pickFossil(minR){const pool=minR?FOSSILS.filter(f=>f.r>=minR):FOSSILS;let tot=0;for(const f of pool)tot+=f.w;let r=Math.random()*tot;for(const f of pool){r-=f.w;if(r<=0)return f}return pool[pool.length-1]}
+
+// ================= デイリーミッション =================
+const M_ICON={dig:'⛏️',sell:'💰',buy:'🛒',rare:'✨',skel:'🦕'};
+const M_POOL={
+  dig:[{g:30,m:3,f:10},{g:50,m:3,f:15},{g:100,m:4,f:30},{g:180,m:5,f:60}],
+  sell:[{g:8,m:3,f:10},{g:15,m:4,f:20},{g:30,m:5,f:40}],
+  buy:[{g:6,m:3,f:10},{g:12,m:4,f:20},{g:24,m:5,f:40}],
+  rare:[{g:1,m:3,f:10},{g:2,m:4,f:20},{g:3,m:5,f:40}],
+  skel:[{g:1,m:4,f:30},{g:2,m:6,f:60}]
+};
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function newDay(){return{d:todayKey(),dig:0,sell:0,buy:0,rare:0,skel:0,got:{}}}
+let dayCache=null;
+function dailyMissions(){
+  const key=todayKey();
+  if(dayCache&&dayCache.k===key)return dayCache.m;
+  let h=2166136261;
+  for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}
+  const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%100000)/100000};
+  const pick=a=>a[Math.floor(rnd()*a.length)%a.length];
+  const mk=(t,o,big)=>({id:t+'_'+o.g+(big?'_b':''),t:t,g:o.g,m:o.m,f:o.f,r:big?1:0});
+  const A=mk('dig',pick([M_POOL.dig[0],M_POOL.dig[1]]),false);
+  const Bp=pick([['sell',M_POOL.sell[0]],['buy',M_POOL.buy[0]],['rare',M_POOL.rare[0]]]);
+  const Bm=mk(Bp[0],Bp[1],false);
+  const Cp=pick([['dig',M_POOL.dig[3]],['sell',M_POOL.sell[2]],['buy',M_POOL.buy[2]],['rare',M_POOL.rare[2]],['skel',M_POOL.skel[0]]]);
+  const Cm=mk(Cp[0],Cp[1],true);
+  dayCache={k:key,m:[A,Bm,Cm]};
+  return dayCache.m;
+}
+const mLabel=m=>({dig:'きょうは '+m.g+'回 掘る',sell:'買取屋で '+m.g+'回 売る',buy:'強化を '+m.g+'回 買う',rare:'レア化石を '+m.g+'個 見つける',skel:'骨格を '+m.g+'回 完成させる'})[m.t];
+const mRewardText=m=>'🎁 所持金×'+m.m+(m.f?'・化石'+m.f+'回分':'')+(m.r?'・レア化石':'');
+const mProg=m=>Math.min(s.day[m.t]||0,m.g);
+const mDone=m=>(s.day[m.t]||0)>=m.g;
+
+// ================= セーブデータの補正（古いセーブでも壊れない） =================
+function fixState(){
+  if(!Array.isArray(s.lv)||s.lv.length<3)s.lv=[0,0,0];
+  s.lv=[0,1,2].map(i=>typeof s.lv[i]==='number'&&isFinite(s.lv[i])&&s.lv[i]>=0?s.lv[i]:0);
+  if(typeof s.ch!=='number'||!isFinite(s.ch)||s.ch<1)s.ch=1;s.ch=Math.floor(s.ch);
+  ['money','fos'].forEach(k=>{if(typeof s[k]!=='number'||isNaN(s[k]))s[k]=Z});
+  ['prog','depth','sale','digN','sellN','buyN','rareN'].forEach(k=>{if(typeof s[k]!=='number'||!isFinite(s[k]))s[k]=0});
+  if(typeof s.snd!=='number')s.snd=1;
+  if(!s.col||typeof s.col!=='object'||Array.isArray(s.col))s.col={};
+  FOSSILS.forEach(f=>{const v=s.col[f.id];if(typeof v!=='number'||!isFinite(v)||v<=0)delete s.col[f.id];else s.col[f.id]=Math.floor(v)});
+  if(!s.sk||typeof s.sk!=='object'||Array.isArray(s.sk))s.sk={st:'off',p:0,q:.3,n:0};
+  if(s.sk.st!=='on')s.sk.st='off';
+  if(typeof s.sk.p!=='number'||!isFinite(s.sk.p))s.sk.p=0;s.sk.p=Math.max(0,Math.min(100,s.sk.p));
+  if(typeof s.sk.q!=='number'||!isFinite(s.sk.q))s.sk.q=0;s.sk.q=Math.max(0,Math.min(1,s.sk.q));
+  if(typeof s.sk.n!=='number'||!isFinite(s.sk.n)||s.sk.n<0)s.sk.n=0;
+  if(!s.day||typeof s.day!=='object'||Array.isArray(s.day)||s.day.d!==todayKey())s.day=newDay();
+  ['dig','sell','buy','rare','skel'].forEach(k=>{if(typeof s.day[k]!=='number'||!isFinite(s.day[k])||s.day[k]<0)s.day[k]=0});
+  if(!s.day.got||typeof s.day.got!=='object'||Array.isArray(s.day.got))s.day.got={};
+}
+fixState();
+
 const cost=i=>unit()+B[i]+CG*s.lv[i]+(s.sale>0?-0.699:0);
-const dig=()=>unit()+EF*s.lv[0];
-const auto=()=>s.lv[1]>0?unit()+EF*s.lv[1]-0.3:Z;
+const dig=()=>unit()+EF*s.lv[0]+colLog();
+const auto=()=>s.lv[1]>0?unit()+EF*s.lv[1]-0.3+colLog():Z;
 const sellL=()=>EF*s.lv[2]+s.depth*0.15;
 const goal=()=>unit()+GOAL;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3500)}
+
+// ================= 効果音・BGM（WebAudioで合成） =================
+const Snd=(()=>{
+  let ac=null,mst=null,en=true,timer=null,step=0,nextT=0,curCh=1,mood=null;
+  function ctx(){
+    if(!ac){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();mst=ac.createGain();mst.gain.value=.5;mst.connect(ac.destination)}catch(e){return null}}
+    if(ac&&ac.state==='suspended'){try{ac.resume()}catch(e){}}
+    return ac;
+  }
+  function tone(f,t,d,type,v,to){
+    if(!en)return;const c=ctx();if(!c)return;
+    try{const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+      if(to)o.frequency.exponentialRampToValueAtTime(Math.max(30,to),t+d);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(mst);o.start(t);o.stop(t+d+.03)}catch(e){}
+  }
+  function noise(t,d,v,f0,f1,q){
+    if(!en)return;const c=ctx();if(!c)return;
+    try{const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);
+      for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;
+      const src=c.createBufferSource();src.buffer=b;
+      const flt=c.createBiquadFilter();flt.type='bandpass';flt.Q.value=q||1;flt.frequency.setValueAtTime(f0,t);
+      if(f1)flt.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+d);
+      const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      src.connect(flt);flt.connect(g);g.connect(mst);src.start(t);src.stop(t+d+.03)}catch(e){}
+  }
+  const now=()=>{const c=ctx();return c?c.currentTime:0};
+  // ---- 効果音 ----
+  function digS(){if(!en)return;const t=now(),p=.85+Math.random()*.3;
+    noise(t,.07,.2*p,2600*p,900*p,1.2);noise(t+.02,.05,.1,5200*p,2600,2);tone(120*p,t,.05,'sine',.06,70)}
+  function sellS(){if(!en)return;const t=now();
+    tone(1568,t,.08,'triangle',.15);tone(2093,t+.055,.12,'triangle',.13);tone(2637,t+.11,.22,'sine',.09);noise(t,.05,.05,7000,5000,1)}
+  function buyS(){if(!en)return;const t=now();tone(660,t,.08,'triangle',.1);tone(880,t+.07,.14,'triangle',.1)}
+  function tapS(){if(!en)return;tone(880,now(),.06,'sine',.05)}
+  function rareS(r){if(!en)return;const t=now();
+    const seq=r>=3?[523,659,784,1047,1319,1568,2093]:r==2?[523,659,784,1047,1319]:r==1?[523,659,784,1047]:[659,784,1047];
+    seq.forEach((f,i)=>tone(f,t+i*.075,.22,'triangle',.12));
+    seq.forEach((f,i)=>tone(f*2,t+i*.075,.16,'sine',.045));
+    noise(t,.35,.04,8000,3000,.7)}
+  function skelFindS(){if(!en)return;const t=now();tone(196,t,.32,'sawtooth',.06,98);tone(294,t+.1,.3,'triangle',.09,147);noise(t,.3,.1,400,150,1)}
+  function boneS(){if(!en)return;const t=now();tone(180,t,.09,'square',.055,90);noise(t,.05,.12,1400,600,2)}
+  function skelDoneS(){if(!en)return;const t=now();
+    [523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.3,'triangle',.14));
+    [523,659,784,1047].forEach(f=>tone(f,t+.5,.9,'triangle',.085));
+    tone(1319,t+.5,.9,'sine',.065);tone(1568,t+.5,.9,'sine',.045);
+    noise(t+.45,.6,.05,9000,4000,.7)}
+  function misDoneS(){if(!en)return;const t=now();tone(784,t,.12,'triangle',.13);tone(1047,t+.11,.3,'triangle',.13);tone(1568,t+.22,.35,'sine',.075)}
+  function ammoS(){if(!en)return;const t=now();[262,392,523,784,1047,1319].forEach((f,i)=>tone(f,t+i*.06,.3,'triangle',.11));noise(t,.5,.05,6000,2000,.7)}
+  function chapterS(){if(!en)return;const t=now();tone(220,t,.5,'sine',.1,880);noise(t,.5,.05,2000,6000,.7)}
+  // ---- BGM（章ごとに雰囲気が変わる16ステップのループ） ----
+  const MOODS=[
+    {bpm:84,root:261.63,sc:[0,2,4,7,9],lead:[0,2,4,2, 7,4,2,-1, 4,2,0,2, 4,7,9,7],bass:[0,-1,-1,-1, 3,-1,-1,-1, 0,-1,-1,-1, 4,-1,-1,2],w:'triangle',lv:.06,bv:.085,bw:'sine',hat:0},
+    {bpm:92,root:220,sc:[0,3,5,7,10],lead:[0,-1,2,3, 4,3,2,-1, 0,2,3,-1, 5,4,3,2],bass:[0,-1,-1,0, -1,-1,3,-1, 0,-1,-1,0, -1,-1,4,-1],w:'sine',lv:.075,bv:.09,bw:'triangle',hat:1},
+    {bpm:100,root:293.66,sc:[0,2,4,7,9],lead:[4,2,4,7, 9,7,4,-1, 2,4,2,0, 2,4,7,4],bass:[0,-1,0,-1, 3,-1,-1,3, 0,-1,0,-1, 4,-1,3,-1],w:'square',lv:.03,bv:.08,bw:'triangle',hat:1},
+    {bpm:72,root:329.63,sc:[0,3,5,7,10],lead:[0,-1,-1,4, -1,3,-1,-1, 2,-1,4,-1, 5,-1,3,-1],bass:[0,-1,-1,-1, -1,-1,-1,-1, 3,-1,-1,-1, -1,-1,4,-1],w:'sine',lv:.07,bv:.08,bw:'sine',hat:0},
+    {bpm:108,root:349.23,sc:[0,2,4,7,9],lead:[0,4,2,4, 7,4,9,7, 5,4,2,4, 0,2,4,-1],bass:[0,-1,-1,0, -1,-1,3,-1, 0,-1,-1,0, -1,-1,4,-1],w:'sawtooth',lv:.028,bv:.08,bw:'triangle',hat:1},
+    {bpm:116,root:392,sc:[0,3,5,7,10],lead:[7,5,4,5, 7,-1,9,7, 5,4,2,4, 5,-1,4,-1],bass:[0,-1,0,-1, 3,-1,3,-1, 0,-1,0,-1, 4,-1,4,-1],w:'triangle',lv:.055,bv:.085,bw:'sine',hat:1},
+    {bpm:124,root:440,sc:[0,2,4,7,9],lead:[0,2,4,7, 9,7,4,2, 4,7,9,11, 9,7,4,-1],bass:[0,-1,0,-1, 4,-1,4,-1, 0,-1,0,-1, 3,-1,3,-1],w:'triangle',lv:.05,bv:.08,bw:'triangle',hat:1}
+  ];
+  function degF(deg,shift){const L=mood.sc.length,o=Math.floor(deg/L),k=((deg%L)+L)%L;return mood.root*Math.pow(2,(mood.sc[k]+12*o+(shift||0))/12)}
+  function schedule(i,t){
+    const sd=60/mood.bpm/2;
+    if(mood.lead[i]>=0)tone(degF(mood.lead[i],mood.ls||0),t,sd*1.7,mood.w,mood.lv);
+    if(mood.bass[i]>=0)tone(degF(mood.bass[i],0)/2,t,sd*1.8,mood.bw,mood.bv);
+    if(mood.hat&&i%2===0)noise(t,.025,.03,7000,5000,1.5);
+    if(mood.hat&&i%8===4)noise(t,.05,.045,1500,600,1);
+  }
+  function startBgm(ch){
+    stopBgm();if(!en)return;const c=ctx();if(!c)return;
+    curCh=ch;const m=Object.assign({},MOODS[(ch-1)%MOODS.length]);
+    if(ch>MOODS.length){m.ls=5;m.bpm=Math.round(m.bpm*1.06)}
+    mood=m;step=0;nextT=c.currentTime+.15;
+    timer=setInterval(()=>{
+      if(!en||!ac)return;
+      const sd=60/mood.bpm/2;
+      while(nextT<ac.currentTime+.3){schedule(step,nextT);step=(step+1)%16;nextT+=sd}
+    },90);
+  }
+  function stopBgm(){if(timer){clearInterval(timer);timer=null}}
+  function unlock(){const c=ctx();if(!c)return;if(en&&!timer)startBgm(curCh)}
+  function setEnabled(b){en=!!b;if(!b)stopBgm();else if(ac&&!timer)startBgm(curCh)}
+  function setChapter(ch){curCh=ch;if(timer)startBgm(ch)}
+  return {dig:digS,sell:sellS,buy:buyS,tap:tapS,rare:rareS,skelFind:skelFindS,bone:boneS,skelDone:skelDoneS,misDone:misDoneS,ammonite:ammoS,chapter:chapterS,
+    unlock:unlock,setEnabled:setEnabled,setChapter:setChapter,stopBgm:stopBgm,resume:()=>{if(en&&ac&&!timer)startBgm(curCh)}};
+})();
+addEventListener('pointerdown',()=>Snd.unlock(),{capture:true});
+addEventListener('keydown',()=>Snd.unlock(),{capture:true});
+
 // ---- effects ----
 const bg=$('bg'),bx=bg.getContext('2d'),fx=$('fx'),fc=fx.getContext('2d');
 let W,H,stars=[],parts=[],texts=[];
@@ -190,31 +479,181 @@ function drawFx(dt){fc.clearRect(0,0,W,H);for(const p of parts){p.x+=p.vx;p.y+=p
   fc.font='18px "Dela Gothic One",sans-serif';fc.textAlign='center';fc.lineWidth=3;fc.strokeStyle='rgba(0,0,0,.6)';
   for(const t of texts){t.y-=40*dt;t.l-=dt*1.1;fc.globalAlpha=Math.max(t.l,0);fc.fillStyle='#fff3c4';fc.strokeText(t.t,t.x,t.y);fc.fillText(t.t,t.x,t.y)}
   fc.globalAlpha=1;parts=parts.filter(p=>p.l>0);texts=texts.filter(t=>t.l>0)}
-// ---- game ----
+
+// ================= モーダル =================
+function openM(id){const e=$(id);e.classList.add('on');e.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeM(id){const e=$(id);e.classList.remove('on');e.setAttribute('aria-hidden','true');if(!document.querySelector('.modal.on')&&!$('creator').classList.contains('on'))document.body.style.overflow=''}
+document.querySelectorAll('[data-close]').forEach(b=>{b.onclick=()=>closeM(b.dataset.close)});
+document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)closeM(m.id)})});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.on').forEach(m=>closeM(m.id))});
+
+// ---- レア化石を見つけたときのバナー ----
+let foundT=null;
+function showFound(f,first){
+  $('foundE').textContent=f.e;
+  $('foundN').textContent=(first?'✨ ずかんに 新とうろく！ ':'✨ レア化石 はっけん！ ')+f.n;
+  $('foundS').textContent=first?('発掘量ボーナス +'+Math.round(RAR[f.r].b*100)+'% アップ！'):(RAR[f.r].n+' ・ おまけボーナス +1%');
+  const e=$('found');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
+  clearTimeout(foundT);foundT=setTimeout(()=>e.classList.remove('on'),2800);
+}
+function grantRare(f,x,y,quiet){
+  const first=!(s.col[f.id]>0);
+  s.col[f.id]=(s.col[f.id]||0)+1;s.rareN++;s.day.rare++;
+  s.fos=add(s.fos,dig()+Math.log10(5));
+  if(x!=null)burst(x,y,26,RAR[f.r].c);
+  if(!quiet){Snd.rare(f.r);showFound(f,first)}
+  save();
+}
+
+// ================= 骨格イベント =================
+const SK_PARTS=[0,16,32,48,64,80];
+function skSvg(allOn){
+  const g=(th,inner)=>'<g class="bone'+(allOn?' on':'')+'" data-th="'+th+'">'+inner+'</g>';
+  return '<svg class="sk-art" viewBox="0 0 300 150" aria-hidden="true">'
+    +'<line x1="10" y1="138" x2="290" y2="138" stroke="rgba(255,255,255,.15)" stroke-width="2" stroke-dasharray="5 7"/>'
+    +g(0,'<path class="ln sw9" d="M92 94 Q58 100 20 68"/>')
+    +g(16,'<path class="ln sw9" d="M104 96 L100 124 L118 132"/><ellipse cx="121" cy="132" rx="10" ry="5"/>')
+    +g(32,'<path class="ln sw4" d="M126 82 Q134 100 124 116"/><path class="ln sw4" d="M146 80 Q154 98 144 114"/><path class="ln sw4" d="M166 80 Q174 98 164 112"/><path class="ln sw4" d="M186 82 Q194 98 184 110"/>')
+    +g(48,'<path class="ln sw9" d="M88 94 Q150 76 224 86"/><ellipse cx="104" cy="95" rx="14" ry="10"/>')
+    +g(64,'<path class="ln sw8" d="M202 88 L200 124 L218 132"/><ellipse cx="221" cy="132" rx="10" ry="5"/>')
+    +g(80,'<ellipse cx="250" cy="82" rx="30" ry="19" transform="rotate(-10 250 82)"/><path class="ln sw6" d="M272 92 L294 97"/><circle class="hole" cx="257" cy="75" r="5"/>')
+    +'</svg>';
+}
+function startSkel(){
+  s.sk.st='on';s.sk.p=0;s.sk.q=0;
+  Snd.skelFind();toast('🦕 地層から 大きな骨格が 見つかった！');
+  renderSkelModal();openM('skm');render();
+}
+function skelAdd(v){
+  if(s.sk.st!=='on')return;
+  const before=s.sk.p;s.sk.p=Math.min(100,s.sk.p+v);
+  const pb=SK_PARTS.filter(t=>before>=t).length,pa=SK_PARTS.filter(t=>s.sk.p>=t).length;
+  if(pa>pb)Snd.bone();
+  if(s.sk.p>=100)finishSkel();
+}
+function finishSkel(){
+  s.sk.st='off';s.sk.p=0;s.sk.q=0;s.sk.n++;s.day.skel++;
+  const base=Math.max(s.money,unit()+2);s.money=base+Math.log10(8);
+  s.fos=add(s.fos,dig()+Math.log10(80));
+  const f=pickFossil(1);
+  grantRare(f,null,null,true);
+  Snd.skelDone();burst(W/2,H/2,120,'#ffe27a');
+  $('skdArt').innerHTML=skSvg(true);
+  $('skdRew').innerHTML='<div>💰 所持金が <b>×8</b> に ふえた！</div><div>🦴 化石が <b>80回分</b> ふえた！</div><div>'+f.e+' レア化石「<b>'+f.n+'</b>」を ゲット！</div>';
+  openM('skdone');
+  render();
+}
+function renderSkelModal(){
+  const sk=s.sk,on=sk.st==='on',p=on?sk.p:0;
+  document.querySelectorAll('#skmArt .bone').forEach(g=>g.classList.toggle('on',on&&p>=+g.dataset.th));
+  $('skmBar').style.width=(on?p:0)+'%';
+  $('skmPct').textContent=on?Math.floor(p)+'%':'？？？';
+  $('skmTxt').innerHTML=on
+    ?'まわりの 発掘隊も いっしょに掘っているよ！<br>発掘ボタンをおすと もっと早く進む。'
+    :'つぎの骨格は あと <b>'+(100-Math.floor(sk.q*100))+'%</b> で 見つかりそう。<br>掘っていると そのうち 地層から 出てくるよ！';
+  $('skmN').textContent=sk.n;
+}
+function updateSkelUI(){
+  const sk=s.sk,on=sk.st==='on';
+  $('skel').classList.toggle('on',on);
+  $('skelT').textContent=on?'きょうりゅうの骨格を 発掘中！':'つぎの骨格まで あと '+(100-Math.floor(sk.q*100))+'%';
+  $('skelP').textContent=on?Math.floor(sk.p)+'%':'';
+  $('skelB').style.width=(on?sk.p:sk.q*100)+'%';
+  if($('skm').classList.contains('on'))renderSkelModal();
+}
+
+// ================= ゲーム本体 =================
 function sell(){if(s.fos>Z){s.money=add(s.money,s.fos+sellL());s.fos=Z}}
 function ammonite(){
   const d=Math.floor(Math.max(s.money,0))+1,i=Math.floor(Math.random()*3);
   s.fos=add(s.fos,dig()+Math.log10(d*1.5));s.lv[i]=MAX;
   const a=$('amm');a.classList.remove('on');void a.offsetWidth;a.classList.add('on');
-  burst(W/2,H/2,90,'#ffe27a');toast('「'+names(s.ch)[i]+'」がタダでMAX！');
+  burst(W/2,H/2,90,'#ffe27a');Snd.ammonite();toast('「'+names(s.ch)[i]+'」がタダでMAX！');
 }
 function progress(p){s.prog+=p;while(s.prog>=1){s.prog-=1;s.depth++;if(s.depth%5==0){s.sale=10;toast('地層'+s.depth+'周！ ÷5セール10秒')}}}
 function click(x,y){
   s.fos=add(s.fos,dig());progress(0.01);
+  s.digN++;s.day.dig++;
+  if(s.sk.st==='off'){s.sk.q=Math.min(1,s.sk.q+0.012);if(s.sk.q>=1)startSkel()}
+  else skelAdd(1.0);
   burst(x,y,12);texts.push({x,y:y-24,t:'+'+fmt(dig()),l:1});
   const d=$('disc');d.classList.add('hit');setTimeout(()=>d.classList.remove('hit'),80);
-  if(Math.random()<1e-4)ammonite();render();
+  Snd.dig();
+  if(Math.random()<RARE_CHANCE)grantRare(pickFossil(),x,y);
+  if(Math.random()<1e-4)ammonite();
+  render();
 }
 $('disc').addEventListener('pointerdown',e=>click(e.clientX,e.clientY));
 $('disc').addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();const r=$('disc').getBoundingClientRect();click(r.left+r.width/2,r.top+r.height/2)}});
-$('sell').onclick=()=>{sell();render()};
-$('next').onclick=()=>{s.ch++;s.money=U(s.ch);s.fos=Z;s.lv=[0,0,0];initStars();buildShops();render();toast('第'+s.ch+'章へ！ 世界の色が変わった')};
-function buy(i){while(s.lv[i]<MAX&&s.money>=cost(i)-1e-9){s.money=sub(s.money,cost(i));s.lv[i]++}render()}
+$('sell').onclick=()=>{sell();s.sellN++;s.day.sell++;Snd.sell();render()};
+$('next').onclick=()=>{s.ch++;s.money=U(s.ch);s.fos=Z;s.lv=[0,0,0];initStars();buildShops();Snd.chapter();Snd.setChapter(s.ch);render();toast('第'+s.ch+'章へ！ 世界の色が変わった')};
+function buy(i){
+  const before=s.lv[i];
+  while(s.lv[i]<MAX&&s.money>=cost(i)-1e-9){s.money=sub(s.money,cost(i));s.lv[i]++}
+  const n=s.lv[i]-before;
+  if(n>0){s.buyN+=n;s.day.buy+=n;Snd.buy()}
+  render();
+}
 function buildShops(){
   $('shops').innerHTML=names(s.ch).map((t,i)=>'<div class="card shop"><div class="ic">'+ICONS[i]+'</div><div class="inf"><b id="n'+i+'"></b><small id="d'+i+'"></small><div class="aff"><i id="a'+i+'"></i></div></div><button id="sb'+i+'">買う</button></div>').join('');
   names(s.ch).forEach((_,i)=>$('sb'+i).onclick=()=>buy(i));
 }
+let dexSel=null,dexSigShown='';
+function renderDex(sel){
+  if(sel!==undefined)dexSel=sel;
+  dexSigShown=dexCount()+':'+s.rareN;
+  const found=FOSSILS.filter(f=>s.col[f.id]>0);
+  $('dexCntT').textContent=found.length+' / '+FOSSILS.length+' しゅるい';
+  $('dexBon').textContent='×'+(1+colBonus()).toFixed(2);
+  $('dexGrid').innerHTML=FOSSILS.map(f=>{
+    const c=s.col[f.id]||0,no=!c;
+    return '<button class="dx r'+f.r+(no?' no':'')+(dexSel===f.id?' sel':'')+'" data-id="'+f.id+'" type="button" aria-label="'+(no?'まだ見つけていない化石':f.n+'（'+RAR[f.r].n+'）')+'">'
+      +(c>1?'<span class="c">×'+c+'</span>':'')+'<span class="e">'+(no?'❓':f.e)+'</span><span class="n">'+(no?'？？？':f.n)+'</span></button>';
+  }).join('');
+  const f=FOSSILS.find(x=>x.id===dexSel);
+  if(f&&s.col[f.id]){
+    const c=s.col[f.id];
+    $('dexDet').innerHTML='<b>'+f.e+' '+f.n+'</b><span class="rr" style="background:'+RAR[f.r].c+'">'+RAR[f.r].n+'</span><br>'+f.d+'<br><small>はっけん '+c+'回 ・ 発掘量ボーナス +'+Math.round(RAR[f.r].b*100)+'%'+(c>1?'（おまけ +'+Math.min(c-1,10)+'%）':'')+'</small>';
+  }else if(f){
+    $('dexDet').innerHTML='<b>？？？</b><br>まだ はっけんしていない 化石だよ。発掘していると たまに 見つかる！';
+  }else{
+    $('dexDet').innerHTML='化石を見つけると 図鑑に のって、発掘量が どんどん アップするよ！ カードをおすと くわしく見られるよ。';
+  }
+}
+function renderMis(){
+  const ms=dailyMissions();
+  $('misList').innerHTML=ms.map(m=>{
+    const pr=mProg(m),done=pr>=m.g,got=!!s.day.got[m.id];
+    return '<div class="ms'+(got?' got':done?' done':'')+'">'
+      +'<div class="me">'+M_ICON[m.t]+'</div>'
+      +'<div class="mi"><b>'+mLabel(m)+'</b><small>'+mRewardText(m)+'</small><div class="mb"><i style="width:'+(pr/m.g*100)+'%"></i></div><small>'+pr.toLocaleString()+' / '+m.g.toLocaleString()+'</small></div>'
+      +'<button type="button" data-claim="'+m.id+'" '+(got||!done?'disabled':'')+'>'+(got?'うけとり済み':done?'うけとる！':'まだ')+'</button></div>';
+  }).join('');
+}
+function claimMission(id){
+  const m=dailyMissions().find(x=>x.id===id);
+  if(!m||s.day.got[id]||!mDone(m))return;
+  s.day.got[id]=true;
+  const base=Math.max(s.money,unit()+2);s.money=base+Math.log10(m.m);
+  if(m.f)s.fos=add(s.fos,dig()+Math.log10(m.f));
+  if(m.r)grantRare(pickFossil(1),null,null,true);
+  Snd.misDone();burst(W/2,H/2,60,'#ffe27a');
+  toast('🎁 ミッション たっせい！ 所持金 ×'+m.m+(m.f?' ＋ 化石も ゲット！':''));
+  renderMis();render();save();
+}
+$('misList').addEventListener('click',e=>{const b=e.target.closest('button[data-claim]');if(b&&!b.disabled)claimMission(b.dataset.claim)});
+$('dexGrid').addEventListener('click',e=>{const b=e.target.closest('.dx');if(b){Snd.tap();renderDex(b.dataset.id)}});
+$('dexBtn').onclick=()=>{dexSel=null;Snd.tap();renderDex(null);openM('dex')};
+$('misBtn').onclick=()=>{Snd.tap();renderMis();openM('mis')};
+$('skel').onclick=()=>{Snd.tap();renderSkelModal();openM('skm')};
+$('skdone').addEventListener('click',e=>{if(e.target===$('skdone'))closeM('skdone')});
+
+// ---- 音のON/OFF ----
+function updSnd(){const b=$('sndBtn');b.textContent=s.snd?'🎵 音ON':'🎵 音OFF';b.classList.toggle('off',!s.snd);b.setAttribute('aria-pressed',s.snd?'true':'false')}
+$('sndBtn').onclick=()=>{s.snd=s.snd?0:1;Snd.setEnabled(!!s.snd);updSnd();if(s.snd)Snd.tap();save()};
+
 function render(){
+  if(s.day.d!==todayKey()){s.day=newDay();dayCache=null;toast('🌅 あたらしい きょうのミッションが きたよ！');if($('mis').classList.contains('on'))renderMis()}
   const n=names(s.ch),ud=unit();
   document.documentElement.style.setProperty('--h',hue());
   $('b1').textContent='第'+s.ch+'章'+(s.ch>1?' ／ 通貨 e'+ud:' ／ 通常世界');$('b2').textContent='地層深度 '+s.depth;
@@ -235,11 +674,21 @@ function render(){
     $('a'+i).style.width=(s.money>=c-1e-9?100:Math.max(0,100-(c-s.money)*25))+'%';
     $('sb'+i).disabled=s.lv[i]>=MAX||s.money<c-1e-9;
   });
+  // ---- 追加機能の表示 ----
+  $('dexCnt').textContent=dexCount()+'/'+FOSSILS.length;
+  const ms=dailyMissions(),ready=ms.some(m=>mDone(m)&&!s.day.got[m.id]);
+  const md=ms.filter(m=>mDone(m)||s.day.got[m.id]).length;
+  $('misCnt').textContent=ready?'うけとる！':md+'/3';
+  $('misBtn').classList.toggle('ready',ready);
+  updateSkelUI();
+  if($('dex').classList.contains('on')&&dexSigShown!==dexCount()+':'+s.rareN)renderDex();
 }
 function tick(now){
   const dt=Math.min((now-last)/1000,1);last=now;
-  if(auto()>Z){s.fos=add(s.fos,auto()+Math.log10(dt));progress(0.02*dt);if(Math.random()<1e-4*dt)ammonite()}
+  if(auto()>Z){s.fos=add(s.fos,auto()+Math.log10(dt));progress(0.02*dt);if(Math.random()<1e-4*dt)ammonite();if(Math.random()<0.012*dt)grantRare(pickFossil())}
   if(s.sale>0)s.sale=Math.max(0,s.sale-dt);
+  if(s.sk.st==='off'){s.sk.q=Math.min(1,s.sk.q+(0.006+(auto()>Z?0.004:0))*dt);if(s.sk.q>=1)startSkel()}
+  else skelAdd(dt*(0.25+(auto()>Z?0.45:0)));
   sell();ang+=dt*(8+s.depth*2);$('spin').setAttribute('transform','rotate('+ang+' 120 120)');
   drawBg(now);drawFx(dt);if(!(now-(tick.r||0)<100)){tick.r=now;render()}requestAnimationFrame(tick);
 }
@@ -254,18 +703,19 @@ function claimOffline(){
 }
 $('offB').onclick=()=>$('off').classList.remove('on');
 setInterval(()=>save(),5000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true);else claimOffline()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save(true);Snd.stopBgm()}else{claimOffline();Snd.resume()}});
 addEventListener('pagehide',()=>save(true));
-resize();buildShops();claimOffline();render();requestAnimationFrame(tick);
+$('skmArt').innerHTML=skSvg(false);
+Snd.setEnabled(!!s.snd);Snd.setChapter(s.ch);
+resize();buildShops();claimOffline();updSnd();render();requestAnimationFrame(tick);
 // ---- ゲームの制作者カード ----
 const creatorEl=$('creator');
 function openCreator(){creatorEl.classList.add('on');creatorEl.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function closeCreator(){creatorEl.classList.remove('on');creatorEl.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function closeCreator(){creatorEl.classList.remove('on');creatorEl.setAttribute('aria-hidden','true');if(!document.querySelector('.modal.on'))document.body.style.overflow=''}
 $('creatorBtn').onclick=openCreator;
 $('creatorX').onclick=closeCreator;
 creatorEl.addEventListener('click',e=>{if(e.target===creatorEl)closeCreator()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&creatorEl.classList.contains('on'))closeCreator()});
-
 </script>
 </body>
 </html>
