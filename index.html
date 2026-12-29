@@ -58,6 +58,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sbt{display:flex;flex-direction:column;gap:5px;flex:none}
 .sbt button{min-width:64px;padding:7px 10px;font-size:12.5px;line-height:1.15;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45)}
 .sbt .s10{background:linear-gradient(180deg,#cfe9ff,#7fb6e8);color:#0a1f33;font-size:12px;padding:6px 10px}
+.sbt .sa{min-width:88px;background:linear-gradient(180deg,#ffe9a3,#f0b73a);color:#2a1600;font-size:11px;padding:6px 7px;white-space:nowrap}
 #amm{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
 #amm.on{display:flex;animation:ammA 2.6s ease-out forwards}
 @keyframes ammA{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
@@ -270,15 +271,155 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .lab-r .lb{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;min-width:56px;padding:5px 8px;font-size:12.5px;font-weight:900;line-height:1.15;border-radius:10px;background:linear-gradient(180deg,#a9ffd0,#39c97a);color:#062a18;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .lab-r .lb small{font-size:10px;font-weight:900;opacity:.85}
 .lab-r .lb:disabled{background:linear-gradient(180deg,#8a929c,#5c646d);color:#e9e6df;box-shadow:none}
+.lab-r .lbg{display:flex;gap:3px;flex:none}
+.lab-r .lbg .lb{min-width:34px;padding:6px 5px;font-size:12px}
+.lab-r .lbm{flex:none;min-width:34px;padding:6px 5px;font-size:13px;font-weight:900;line-height:1.15;border-radius:10px;background:linear-gradient(180deg,#cfe9ff,#7fb6e8);color:#0a1f33;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.lab-r .lbm:disabled{background:linear-gradient(180deg,#8a929c,#5c646d);color:#e9e6df;box-shadow:none}
+.lab-hint{margin:0 2px 6px;font-size:11px;line-height:1.55;font-weight:900;color:var(--sub)}
 .off-rp{margin-top:6px;font-size:12.5px;font-weight:900;color:#b8ffd6}
+/* ==== UIを ひと回り 大きく（子どもが 読みやすく・押しやすく） ==== */
+main{padding:14px 14px 60px}
+h1{font-size:32px;line-height:1.2;margin:2px 0 8px}
+.badges{gap:7px;margin-bottom:12px;align-items:center}
+.badge{font-size:14.5px;padding:6px 12px}
+.badge.snd{font-size:14px;padding:6px 12px;margin-left:0}
+#b2{display:none}
+.creator-btn{width:auto;margin:0;padding:6px 13px;font-size:14px;gap:5px;letter-spacing:0;flex:none}
+.creator-btn img{width:23px;height:23px}
+.hero{padding:12px 14px}
+.hero small{font-size:14px}
+#money{font-size:clamp(32px,10.5vw,44px)}
+#money.long{font-size:clamp(24px,7.4vw,32px)}
+.stats{gap:8px;margin-top:10px}
+.stat{padding:8px 5px}
+.stat small{font-size:12.5px}
+.stat b{font-size:17px}
+.goal{font-size:14.5px;margin:10px 2px 0}
+.goal .gr{flex-wrap:wrap;gap:4px 8px}
+.rbs{flex-wrap:wrap;justify-content:flex-end}
+.bar{height:12px}
+.rb-chip{font-size:13px;padding:5px 11px}
+.stage{width:min(250px,68vw);margin:6px auto 4px}
+#sale{font-size:17px}
+button{font-size:16.5px;padding:13px 14px}
+.row{gap:10px;margin:8px 0 10px}
+.nav2{gap:8px;margin:10px 0 8px}
+.nav2 button{flex-direction:column;gap:3px;padding:9px 4px;font-size:clamp(12.5px,4.1vw,16px);line-height:1.25}
+.nav2 button>span:first-child{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nav2 button .cnt{font-size:clamp(12px,3.2vw,13.5px);padding:1px 8px}
+#rpCnt{max-width:78px}
+.skel{padding:9px 11px;margin:0 0 4px;gap:9px;font-size:15px}
+.skel .se{font-size:26px}
+.skel .si b{font-size:15px}
+.skel .sp{font-size:15.5px}
+.skel .sb{height:8px}
+#found{padding:9px 15px 9px 11px}
+#found .fe{font-size:34px}
+#found .ft b{font-size:16px}
+#found .ft small{font-size:13px}
+/* ショップ：ボタンを カードの下に 大きく 3つ ならべる */
+.shop{flex-wrap:wrap;gap:10px;padding:12px 12px 11px}
+.ic{width:54px;height:54px;font-size:31px;border-radius:14px}
+.inf b{font-size:17.5px}
+.inf small{font-size:13px;line-height:1.45}
+.aff{height:7px}
+.sbt{flex:1 0 100%;flex-direction:row;gap:8px}
+.sbt button{flex:1 1 0;min-width:0;padding:11px 6px;font-size:15px;border-radius:12px;white-space:nowrap}
+.sbt .s10{font-size:15px;padding:11px 6px}
+.sbt .sa{min-width:0;font-size:clamp(11.5px,3.6vw,14px);padding:11px 4px;white-space:normal;line-height:1.15}
+/* モーダル */
+.m-card{padding:14px;max-width:420px}
+.m-head{margin-bottom:9px}
+.m-head h2,.c-head h2{font-size:23px}
+.c-x{width:44px;height:44px;font-size:24px}
+.m-title-big{font-size:27px}
+.m-note{font-size:13.5px;line-height:1.65}
+.m-wide{margin-top:12px;font-size:16px;padding:13px}
+/* 図鑑 */
+.dex-top{font-size:14.5px;margin:0 2px 9px;flex-wrap:wrap;gap:4px 8px}
+.dex-top b{font-size:16px}
+.dex-grid{gap:8px}
+.dx{padding:9px 3px 7px;border-radius:13px}
+.dx .e{font-size:34px}
+.dx .n{font-size:12.5px;line-height:1.3}
+.dx .c{font-size:11.5px;right:5px;top:4px;padding:0 5px}
+.dex-det{margin-top:10px;padding:11px 12px;font-size:14.5px;line-height:1.65;min-height:66px}
+.dex-det b{font-size:16.5px}
+.dex-det .rr{font-size:11.5px;padding:1px 8px}
+.dex-det small{font-size:13px}
+/* ミッション */
+.ms{padding:11px 10px;margin:8px 0;gap:9px}
+.ms .me{font-size:29px;width:36px}
+.ms .mi b{font-size:15.5px}
+.ms .mi small{font-size:13px}
+.ms .mb{height:8px}
+.ms button{min-width:86px;padding:11px 6px;font-size:14px}
+/* 骨格イベント */
+.sk-pct{font-size:32px}
+.sk-txt{font-size:15px}
+.skd-rew{font-size:15.5px}
+/* 転生・アセンション */
+.rb-lead{font-size:15px;line-height:1.65}
+.rb-n{padding:9px 5px}
+.rb-n small{font-size:12.5px}
+.rb-n b{font-size:23px}
+.rb-n b .u{font-size:14px}
+.rb-box{font-size:14.5px;line-height:1.65;padding:10px 12px}
+.rb-box h3{font-size:14.5px}
+.rb-cond{font-size:14px}
+.rb-big{font-size:58px}
+.asc-r{font-size:14.5px;padding:9px 11px;gap:8px}
+.asc-r .ai{font-size:23px}
+.asc-r .am{font-size:12.5px;padding:1px 9px}
+.rb-btns{gap:10px;margin-top:14px}
+/* 研究 */
+.lab-rp{padding:11px 12px}
+.lab-rp small{font-size:12.5px}
+.lab-rp b{font-size:27px}
+.lab-rp b .u{font-size:15px}
+.lab-lab{padding:11px 12px}
+.lab-lh{font-size:14.5px}
+.lab-lr{font-size:13px}
+.lab-lx{font-size:13px;line-height:1.6}
+.lab-bt{gap:8px;margin-top:9px}
+.lab-up{padding:12px 8px;font-size:14.5px}
+.lab-up2{min-width:66px;padding:12px 8px;font-size:14.5px}
+.lab-all{padding:11px 8px;font-size:14px;margin-top:8px}
+.lab-sec{font-size:14.5px;margin:12px 2px 6px}
+.lab-res{font-size:13px;padding:7px 12px}
+.lab-hint{font-size:12.5px;line-height:1.6;margin:0 2px 8px}
+.lab-list{gap:7px}
+.lab-r{flex-wrap:wrap;gap:7px;padding:9px 10px}
+.lab-r .li{font-size:25px}
+.lab-r .lt b{font-size:15px}
+.lab-r .lt b i{font-size:13px}
+.lab-r .lt small{font-size:13px;white-space:normal;line-height:1.35}
+.lab-r .lbg{flex:1 0 100%;gap:6px;margin-top:1px}
+.lab-r .lbg .lb{flex:1 1 0;min-width:0;padding:10px 4px;font-size:15px}
+.lab-r .lbm{flex:1 1 0;min-width:0;padding:10px 4px;font-size:16px}
+.off-rp{font-size:14.5px}
+/* トースト・オフライン */
+#toast{font-size:16px;padding:12px 18px;line-height:1.45}
+#off h2{font-size:25px}
+#off p{font-size:15px}
+#offG{font-size:34px}
+/* 制作者カード */
+#creator .c-card{padding:16px}
+.c-logo{width:184px;height:184px}
+.c-sec{padding:11px 12px;margin-bottom:10px}
+.c-sec h3{font-size:15.5px}
+.c-sec p{font-size:14px;line-height:1.65}
+.c-link{font-size:15.5px;padding:12px 10px;border-radius:12px}
+.c-foot{font-size:12.5px}
+@media(max-width:359px){.nav2 button{font-size:13px;padding:8px 2px}.nav2 button .cnt{font-size:11px;padding:1px 6px}}
+
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas><canvas id="fx"></canvas>
 <main>
 <h1>化石レボリューション</h1>
-<div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span><button class="badge snd" id="sndBtn" type="button" aria-pressed="true" aria-label="音のオン・オフ">🎵 音ON</button></div>
-<button id="creatorBtn" class="creator-btn" type="button" aria-haspopup="dialog" aria-controls="creator"><img src="images/soramaru_games_logo.png" alt="" width="26" height="26" aria-hidden="true"><span>🎨 ゲームの制作者</span></button>
+<div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span><button class="badge snd" id="sndBtn" type="button" aria-pressed="true" aria-label="音のオン・オフ">🎵 音ON</button><button id="creatorBtn" class="creator-btn" type="button" aria-haspopup="dialog" aria-controls="creator" aria-label="ゲームの制作者"><img src="images/soramaru_games_logo.png" alt="" width="23" height="23" aria-hidden="true"><span>🎨 制作者</span></button></div>
 <div class="card hero"><small id="cur"></small><div id="money"></div></div>
 <div class="stats">
   <div class="card stat"><small>🦴 化石</small><b id="fos"></b></div>
@@ -344,7 +485,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="dex-top"><span>はっけん <b id="dexCntT">0 / 13</b></span><span>発掘量ボーナス <b id="dexBon">×1.00</b></span></div>
 <div class="dex-grid" id="dexGrid"></div>
 <div class="dex-det" id="dexDet"></div>
-<p class="m-note">💡 はじめて見つけた化石は 図鑑にのって、発掘量がアップ！ 同じ化石を 見つけなおすと おまけボーナスも ふえるよ。化石は 発掘中に たまに 見つかるよ。</p>
+<p class="m-note">💡 はじめて見つけた化石は 図鑑にのって、発掘量ボーナスが <b>かけ算</b>で ふえるよ（×1.05／×1.10／×1.20／×1.40）。同じ化石を 見つけなおすと おまけで ×1.01 ずつ かかって、1しゅるい 10こまで ふえるよ。</p>
 </div>
 </div>
 <div id="mis" class="modal" role="dialog" aria-modal="true" aria-labelledby="misTitle" aria-hidden="true">
@@ -434,10 +575,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="lab" class="modal" role="dialog" aria-modal="true" aria-labelledby="labTitle" aria-hidden="true">
 <div class="m-card">
 <div class="m-head"><h2 id="labTitle">🔬 研究</h2><button class="c-x" type="button" data-close="lab" aria-label="閉じる">×</button></div>
-<p class="rb-lead">お金で <b>研究所</b>を レベルアップすると、<b>研究パワー</b>の たまる速さと 最大量が <b>×1.5</b> ずつ ふえていくよ（12/分 → 18/分 → 27/分…）。研究所は <b>Lv.1,000,000,000</b>（10億）まで 上げられる！ たまった 研究パワーは、すきな <b>研究</b>に ふりわけて パワーアップ！</p>
+<p class="rb-lead">お金で <b>研究所</b>を レベルアップすると、<b>研究パワー</b>の たまる速さと 最大量が <b>×1.5</b> ずつ ふえていくよ（12/分 → 18/分 → 27/分…）。研究所は <b>Lv.1,000,000,000</b>（10億）まで 上げられる！ たまった 研究パワーは、すきな <b>研究</b>に ふりわけて パワーアップ！ ボタン1つで <b>まとめて 振り分け</b>も できるよ（研究は Lv.1e50 まで）。</p>
 <div class="lab-rp"><small>🔬 研究パワー（いま たまっている分）</small><b><span id="rpNow">0</span><span class="u"> / <span id="rpCap">30</span></span></b><div class="bar"><i id="rpBar"></i></div><small id="rpRate"></small></div>
 <div class="lab-lab"><div class="lab-lh"><span>🏛️ 研究所 <b>Lv.<span id="labLv">1</span></b></span><span class="lab-lr" id="labRate"></span></div><div class="lab-lx" id="labNext"></div><div class="lab-bt"><button id="labUp" class="lab-up" type="button"></button><button id="labUp10" class="lab-up2" type="button" aria-label="10レベル まとめて レベルアップ">×10</button></div><button id="labAll" class="lab-up2 lab-all" type="button"></button></div>
-<div class="lab-sec"><span>🧪 研究に ふりわける（6しゅるい）</span><button id="labRes" class="lab-res" type="button">🔁 ふりなおす</button></div>
+<div class="lab-sec"><span>🧪 研究に ふりわける（6つ）</span><button id="labRes" class="lab-res" type="button">🔁 ふりなおす</button></div>
+<p class="lab-hint">💡 ボタンは 3つ！ <b>+1</b>（1レベル）／<b>+10</b>（10レベル まとめて）／<b>⚡︎</b>（いまの 研究パワーで 上げられるだけ まとめて）。研究の レベルは <b>Lv.1e50</b> まで 上げられるよ！</p>
 <div id="labList" class="lab-list"></div>
 <p class="m-note">💡 研究（研究所・研究パワー・6種類の研究）は、転生しても アセンションしても そのまま のこるよ！</p>
 </div>
@@ -445,10 +587,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="found" aria-live="polite"><span class="fe" id="foundE">🪲</span><span class="ft"><b id="foundN"></b><small id="foundS"></small></span></div>
 <div id="toast"></div>
 <script>
-const Z=-1e18,MAX=5000,GOAL=308.25,EF=0.1,CG=0.22,LAB_MAX=1e9,BUFF_MAX=20;
+const Z=-1e18,MAX=5000,GOAL=308.25,EF=0.1,CG=0.22,LAB_MAX=1e9,BUFF_MAX=1e50;
 const add=(a,b)=>a<-1e17?b:b<-1e17?a:Math.max(a,b)+Math.log10(1+Math.pow(10,Math.min(a,b)-Math.max(a,b)));
 const sub=(a,b)=>b<-1e17?a:a<=b?Z:a+Math.log10(1-Math.pow(10,b-a));
-const fmt=(L,up)=>{if(L<-1e17)return'0';if(L<6)return(up?Math.ceil(Math.pow(10,L)-1e-6):Math.floor(Math.pow(10,L)+1e-6)).toLocaleString();const e=Math.floor(L);return Math.pow(10,L-e).toFixed(2)+'e'+e};
+const fmt=(L,up)=>{if(L<-1e17)return'0';if(L<6)return(up?Math.ceil(Math.pow(10,L)-1e-6):Math.floor(Math.pow(10,L)+1e-6)).toLocaleString();const e=Math.floor(L);return Math.pow(10,L-e).toFixed(2)+'e'+(e>=1e12?e.toExponential(1):e)};
 const U=n=>n<2?0:308*Math.pow(2,n-2);
 const th=['多次元','全宇宙','次元の壁','物理定数','概念','境界侵食','特異点','絶対領域','神話創成','虚無','超超越'];
 const names=n=>n==1?['スコップ強化','従業員','買取屋強化']:n==2?['e308スコップ','e308従業員','e308買取屋']:n==3?['ビッグバン・スコップ','銀河従業員','ブラックホール買取屋']:th[n-4]?[th[n-4]+'スコップ',th[n-4]+'従業員',th[n-4]+'買取屋']:['?','?','?'];
@@ -478,8 +620,11 @@ const FOSSILS=[
 const RAR=[{n:'ふつう',c:'#d9b98a',b:.05},{n:'レア',c:'#6fd3ff',b:.10},{n:'スーパーレア',c:'#c58bff',b:.20},{n:'でんせつ',c:'#ffd166',b:.40}];
 const FW=FOSSILS.reduce((a,f)=>a+f.w,0);
 const RARE_CHANCE=.018;
-function colBonus(){let b=0;for(const f of FOSSILS){const c=s.col[f.id]||0;if(c>0)b+=RAR[f.r].b+Math.min(c-1,10)*.01}return b}
-const colLog=()=>Math.log10(1+colBonus())*(1+0.1*bu(5));
+// 図鑑ボーナスは かけ算で つみあがる：はじめての発見で ×1.05／×1.10／×1.20／×1.40、同じ化石のおまけは ×1.01（1種類あたり 10こまで）
+const COL_DUP=Math.log10(1.01),COL_DUP_MAX=10;
+function colMultLog(){let L=0;for(const f of FOSSILS){const c=s.col[f.id]||0;if(c>0)L+=Math.log10(1+RAR[f.r].b)+Math.min(c-1,COL_DUP_MAX)*COL_DUP}return L}
+const colMult=()=>Math.pow(10,colMultLog());
+const colLog=()=>colMultLog()*(1+0.1*bu(5));
 const dexCount=()=>FOSSILS.filter(f=>s.col[f.id]>0).length;
 function pickFossil(minR){const pool=minR?FOSSILS.filter(f=>f.r>=minR):FOSSILS;let tot=0;for(const f of pool)tot+=f.w;let r=Math.random()*tot;for(const f of pool){r-=f.w;if(r<=0)return f}return pool[pool.length-1]}
 
@@ -562,7 +707,7 @@ const digBuff=()=>Math.log10(1+0.05*bu(0));
 const autoBuff=()=>Math.log10(1+0.05*bu(1));
 const sellBuff=()=>Math.log10(1+0.05*bu(2));
 const rareMul=()=>1+0.1*bu(3);
-const critCh=()=>Math.min(0.5,0.02*bu(4));
+const critCh=()=>Math.min(1,0.02*bu(4));
 const cost=i=>unit()+B[i]+CG*s.lv[i]+(s.sale>0?-0.699:0);
 const dig=()=>unit()+EF*s.lv[0]+colLog()+rbLog()+ascLog()+digBuff();
 const auto=()=>s.lv[1]>0?unit()+EF*s.lv[1]-0.3+colLog()+rbLog()+ascLog()+autoBuff():Z;
@@ -688,7 +833,7 @@ let foundT=null;
 function showFound(f,first){
   $('foundE').textContent=f.e;
   $('foundN').textContent=(first?'✨ ずかんに 新とうろく！ ':'✨ レア化石 はっけん！ ')+f.n;
-  $('foundS').textContent=first?('発掘量ボーナス +'+Math.round(RAR[f.r].b*100)+'% アップ！'):(RAR[f.r].n+' ・ おまけボーナス +1%');
+  $('foundS').textContent=first?('発掘量ボーナス '+mulTxt(1+RAR[f.r].b)+' アップ！'):(RAR[f.r].n+' ・ おまけボーナス ×1.01');
   const e=$('found');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
   clearTimeout(foundT);foundT=setTimeout(()=>e.classList.remove('on'),2800);
 }
@@ -791,11 +936,12 @@ function buyMany(i,n){
   if(got>0){s.buyN+=got;s.day.buy+=got;Snd.buy()}
   render();
 }
-// 「買う」＝ お金が たりる ぶん まとめて 買う（これまでどおり）／「×10」＝ 10レベルずつ
-function buy(i){buyMany(i,MAX)}
+// 「買う」＝ 1レベル ／「×10」＝ 10レベル ／「⚡ 買えるだけ」＝ お金が たりる ぶん まとめて
+function buy(i){buyMany(i,1)}
+function buyAll(i){buyMany(i,MAX)}
 function buildShops(){
-  $('shops').innerHTML=names(s.ch).map((t,i)=>'<div class="card shop"><div class="ic">'+ICONS[i]+'</div><div class="inf"><b id="n'+i+'"></b><small id="d'+i+'"></small><div class="aff"><i id="a'+i+'"></i></div></div><div class="sbt"><button id="sb'+i+'" type="button">買う</button><button id="sbx'+i+'" class="s10" type="button" aria-label="10レベル まとめて 買う">×10</button></div></div>').join('');
-  names(s.ch).forEach((_,i)=>{$('sb'+i).onclick=()=>buy(i);$('sbx'+i).onclick=()=>buyMany(i,10)});
+  $('shops').innerHTML=names(s.ch).map((t,i)=>'<div class="card shop"><div class="ic">'+ICONS[i]+'</div><div class="inf"><b id="n'+i+'"></b><small id="d'+i+'"></small><div class="aff"><i id="a'+i+'"></i></div></div><div class="sbt"><button id="sb'+i+'" type="button">買う</button><button id="sbx'+i+'" class="s10" type="button" aria-label="10レベル まとめて 買う">×10</button><button id="sba'+i+'" class="sa" type="button" aria-label="買えるだけ まとめて 買う">⚡︎ 買えるだけ</button></div></div>').join('');
+  names(s.ch).forEach((_,i)=>{$('sb'+i).onclick=()=>buy(i);$('sbx'+i).onclick=()=>buyMany(i,10);$('sba'+i).onclick=()=>buyAll(i)});
 }
 let dexSel=null,dexSigShown='';
 function renderDex(sel){
@@ -803,7 +949,7 @@ function renderDex(sel){
   dexSigShown=dexCount()+':'+s.rareN;
   const found=FOSSILS.filter(f=>s.col[f.id]>0);
   $('dexCntT').textContent=found.length+' / '+FOSSILS.length+' しゅるい';
-  $('dexBon').textContent='×'+(1+colBonus()).toFixed(2);
+  $('dexBon').textContent=mulTxt(colMult());
   $('dexGrid').innerHTML=FOSSILS.map(f=>{
     const c=s.col[f.id]||0,no=!c;
     return '<button class="dx r'+f.r+(no?' no':'')+(dexSel===f.id?' sel':'')+'" data-id="'+f.id+'" type="button" aria-label="'+(no?'まだ見つけていない化石':f.n+'（'+RAR[f.r].n+'）')+'">'
@@ -812,7 +958,7 @@ function renderDex(sel){
   const f=FOSSILS.find(x=>x.id===dexSel);
   if(f&&s.col[f.id]){
     const c=s.col[f.id];
-    $('dexDet').innerHTML='<b>'+f.e+' '+f.n+'</b><span class="rr" style="background:'+RAR[f.r].c+'">'+RAR[f.r].n+'</span><br>'+f.d+'<br><small>はっけん '+c+'回 ・ 発掘量ボーナス +'+Math.round(RAR[f.r].b*100)+'%'+(c>1?'（おまけ +'+Math.min(c-1,10)+'%）':'')+'</small>';
+    $('dexDet').innerHTML='<b>'+f.e+' '+f.n+'</b><span class="rr" style="background:'+RAR[f.r].c+'">'+RAR[f.r].n+'</span><br>'+f.d+'<br><small>はっけん '+c+'回 ・ 発掘量 '+mulTxt(1+RAR[f.r].b)+(c>1?' ／ おまけ ×1.01 が '+Math.min(c-1,COL_DUP_MAX)+'こ'+(c-1>COL_DUP_MAX?'（さいだい 10こまで）':'')+'':'')+'</small>';
   }else if(f){
     $('dexDet').innerHTML='<b>？？？</b><br>まだ はっけんしていない 化石だよ。発掘していると たまに 見つかる！';
   }else{
@@ -942,16 +1088,22 @@ const rpCapLog=()=>RP_BASE+RP_CAPADD+((s.lab||1)-1)*RP_LOG;   // たまる最大
 const rpPerMinLog=()=>rpRateLog()+Math.log10(60);
 const cntTxt=n=>n<10000?n.toLocaleString():fmt(Math.log10(n));
 const fmtR=L=>L<-1e17?'0':L<6?Math.round(Math.pow(10,L)).toLocaleString():fmt(L);
-function rpCost(l){return Math.ceil(4*Math.pow(1.35,l))}
+// 研究バフの ねだんは 1レベルごとに ×1.35（4, 5.4, 7.29, …）。表示は 切り上げ（4,6,8,10,14…）
+const BUFF_LM=Math.log10(1.35),BUFF_C0=Math.log10(4),BUFF_GEOM=Math.log10(4/0.35);
+const rpCostLog=l=>BUFF_C0+l*BUFF_LM;
+const rpCostTxt=l=>fmt(rpCostLog(l),1);
+const lvTxt=l=>l<10000?l.toLocaleString():fmt(Math.log10(l));
+// レベル0から L までに つかう 研究パワー（log10）
+function spentLog(L){if(!(L>0))return Z;const t=L*BUFF_LM;return BUFF_GEOM+(t>15?t:t+Math.log10(1-Math.pow(10,-t)))}
 function labCost(){return unit()+2+2.2*((s.lab||1)-1)}
-function rpSpent(){let t=0;for(let i=0;i<6;i++)for(let l=0;l<bu(i);l++)t+=rpCost(l);return t}
+function rpSpentLog(){let t=Z;for(let i=0;i<6;i++)t=add(t,spentLog(bu(i)));return t}
 const BUFFS=[
- {e:'⛏️',n:'発掘量アップ',t:l=>'発掘量 ×'+(1+0.05*l).toFixed(2)},
- {e:'👷',n:'自動発掘アップ',t:l=>'自動発掘 ×'+(1+0.05*l).toFixed(2)},
- {e:'💰',n:'売値アップ',t:l=>'売値 ×'+(1+0.05*l).toFixed(2)},
- {e:'🦴',n:'レア化石アップ',t:l=>'レア化石の 出やすさ ×'+(1+0.1*l).toFixed(1)},
+ {e:'⛏️',n:'発掘量アップ',t:l=>'発掘量 '+mulTxt(1+0.05*l)},
+ {e:'👷',n:'自動発掘アップ',t:l=>'自動発掘 '+mulTxt(1+0.05*l)},
+ {e:'💰',n:'売値アップ',t:l=>'売値 '+mulTxt(1+0.05*l)},
+ {e:'🦴',n:'レア化石アップ',t:l=>'レア化石の 出やすさ '+mulTxt(1+0.1*l)},
  {e:'⭐',n:'クリティカル',t:l=>l?Math.round(critCh()*100)+'%で 発掘量 ×5':'会心率 0%（Lv1で 2%）'},
- {e:'📖',n:'図鑑ボーナスアップ',t:l=>'図鑑ボーナス ×'+(1+0.1*l).toFixed(1)},
+ {e:'📖',n:'図鑑ボーナスアップ',t:l=>'図鑑ボーナス '+mulTxt(1+0.1*l)},
 ];
 function labBuy(n){
   let k=0;
@@ -979,16 +1131,31 @@ function labBuyAll(){
   s.money=sub(s.money,a.c);s.lab+=a.k;Snd.buy();renderLab();render();save(true);
   toast('🏛️ 研究所 Lv.'+s.lab.toLocaleString()+'！ '+cntTxt(a.k)+'レベル まとめて レベルアップ！');
 }
-function buffUp(i){
-  const l=bu(i);if(l>=BUFF_MAX)return;
-  const c=Math.log10(rpCost(l));if(s.rp<c)return;
-  s.rp=sub(s.rp,c);s.rbuff[i]=l+1;Snd.rare();renderLab();render();save(true);
-  toast(BUFFS[i].e+' '+BUFFS[i].n+' Lv.'+(l+1)+'！ '+BUFFS[i].t(l+1));
+// いまの 研究パワーで あと 何レベル 上げられるか
+function buffAfford(i){
+  const cur=bu(i),room=BUFF_MAX-cur;
+  if(room<=0||s.rp<=Z/2)return 0;
+  const need=k=>sub(spentLog(cur+k),spentLog(cur));
+  if(need(1)>s.rp)return 0;
+  let hi=Math.min(room,Math.max(1,Math.floor((s.rp-spentLog(cur))/BUFF_LM)+2));
+  if(need(hi)<=s.rp)return hi;
+  let lo=1;
+  while(lo<hi-1){const mid=Math.floor((lo+hi)/2);if(need(mid)<=s.rp)lo=mid;else hi=mid}
+  return lo;
+}
+// n=1: 1レベル／n=10: 10レベルまで（足りる分だけ）／n=0: 上げられるだけ
+function buffBuy(i,n){
+  const cur=bu(i);if(cur>=BUFF_MAX)return;
+  let k=buffAfford(i);if(k<1)return;
+  if(n>0)k=Math.min(n,k);
+  const c=sub(spentLog(cur+k),spentLog(cur));if(c>s.rp)return;
+  s.rp=sub(s.rp,c);let nv=cur+k;if(nv>=BUFF_MAX||nv===cur)nv=BUFF_MAX;s.rbuff[i]=nv;Snd.rare();labSig='';renderLab();render();save(true);
+  toast(BUFFS[i].e+' '+BUFFS[i].n+' Lv.'+lvTxt(cur+k)+(k>1?'（'+cntTxt(k)+'レベル まとめて！）':'')+'！ '+BUFFS[i].t(cur+k));
 }
 function buffReset(){
-  const t=rpSpent();if(t<=0)return;
-  s.rp=add(s.rp,Math.log10(t));s.rbuff=[0,0,0,0,0,0];Snd.buy();renderLab();render();save(true);
-  toast('🔁 ふりなおしたよ！ 研究パワー +'+fmt(Math.log10(t))+' が もどったよ');
+  const t=rpSpentLog();if(t<=Z/2)return;
+  s.rp=add(s.rp,t);s.rbuff=[0,0,0,0,0,0];Snd.buy();labSig='';renderLab();render();save(true);
+  toast('🔁 ふりなおしたよ！ 研究パワー +'+fmt(t)+' が もどったよ');
 }
 function renderLab(){
   const capL=rpCapLog(),rpmL=rpPerMinLog(),mx=s.lab>=LAB_MAX;
@@ -1002,22 +1169,26 @@ function renderLab(){
   up.disabled=mx||s.money<labCost()-1e-9;
   $('labUp10').disabled=up.disabled;
   const af=mx?{k:0,c:Z}:labAfford(),all=$('labAll');
-  const at=mx?'もう MAX だよ！':af.k>0?'⏩ 買えるだけ まとめて（+'+cntTxt(af.k)+' レベル ／ 💰 '+fmt(af.c)+'）':'⏩ まとめ買い（いまは お金が たりないよ）';
+  const at=mx?'もう MAX だよ！':af.k>0?'⚡︎ 買えるだけ買う（+'+cntTxt(af.k)+' レベル ／ 💰 '+fmt(af.c)+'）':'⚡︎ 買えるだけ買う（いまは お金が たりないよ）';
   if(all.dataset.t!==at){all.dataset.t=at;all.textContent=at}
   all.disabled=!(af.k>0);
   const sig=s.rbuff.join(',');
   if(labSig!==sig){
     labSig=sig;
-    $('labList').innerHTML=BUFFS.map((b,i)=>{const l=bu(i);return '<div class="lab-r'+(l>0?' on':'')+'"><span class="li">'+b.e+'</span><span class="lt"><b>'+b.n+' <i>Lv.'+l+(l>=BUFF_MAX?' MAX':'')+'</i></b><small>'+b.t(l)+'</small></span><button class="lb" type="button" data-i="'+i+'"></button></div>'}).join('');
-    $('labList').querySelectorAll('.lb').forEach(btn=>btn.onclick=()=>buffUp(+btn.dataset.i));
+    $('labList').innerHTML=BUFFS.map((b,i)=>{const l=bu(i);return '<div class="lab-r'+(l>0?' on':'')+'"><span class="li">'+b.e+'</span><span class="lt"><b>'+b.n+' <i>Lv.'+lvTxt(l)+(l>=BUFF_MAX?' MAX':'')+'</i></b><small>'+b.t(l)+'</small></span><span class="lbg"><button class="lb" type="button" data-i="'+i+'" data-n="1" aria-label="1レベル 振る">+1</button><button class="lb" type="button" data-i="'+i+'" data-n="10" aria-label="10レベル まとめて 振る">+10</button><button class="lbm" type="button" data-i="'+i+'" data-n="0" aria-label="いまの 研究パワーで 上げられるだけ 振る">⚡︎</button></span></div>'}).join('');
+    $('labList').querySelectorAll('.lbg button').forEach(btn=>btn.onclick=()=>buffBuy(+btn.dataset.i,+btn.dataset.n));
   }
-  $('labList').querySelectorAll('.lb').forEach(btn=>{
-    const i=+btn.dataset.i,l=bu(i),c=rpCost(l);
-    const t=l>=BUFF_MAX?'MAX ✓':'+1<small>🔬'+c+'</small>';
-    if(btn.dataset.t!==t){btn.dataset.t=t;btn.innerHTML=t}
-    btn.disabled=l>=BUFF_MAX||s.rp<Math.log10(c);
+  $('labList').querySelectorAll('.lab-r').forEach((row,idx)=>{
+    const l=bu(idx),mx=l>=BUFF_MAX,ok=!mx&&buffAfford(idx)>=1;
+    const sm=row.querySelector('.lt small');if(sm)sm.textContent=BUFFS[idx].t(l)+(mx?'':' ・ つぎ 🔬'+rpCostTxt(l));
+    const hd=row.querySelector('.lt b i');if(hd)hd.textContent='Lv.'+lvTxt(l)+(mx?' MAX':'');
+    row.querySelectorAll('.lbg button').forEach(btn=>{
+      const t=btn.dataset.n==='1'?(mx?'MAX':'+1'):btn.textContent;
+      if(btn.dataset.n==='1'&&btn.textContent!==t)btn.textContent=t;
+      btn.disabled=!ok;
+    });
   });
-  $('labRes').disabled=rpSpent()<=0;
+  $('labRes').disabled=rpSpentLog()<=Z/2;
 }
 function openLab(){Snd.tap();labSig='';renderLab();openM('lab')}
 $('labBtn').onclick=openLab;
@@ -1030,8 +1201,8 @@ function render(){
   if(s.day.d!==todayKey()){s.day=newDay();dayCache=null;toast('🌅 あたらしい きょうのミッションが きたよ！');if($('mis').classList.contains('on'))renderMis()}
   const n=names(s.ch),ud=unit();
   document.documentElement.style.setProperty('--h',hue());
-  $('b1').textContent='第'+s.ch+'章'+(s.ch>1?' ／ 通貨 e'+ud:' ／ 通常世界');$('b2').textContent='地層深度 '+s.depth;
-  $('cur').textContent=s.ch>1?'所持金（e'+ud+' の世界）':'所持金（円）';
+  $('b1').textContent='第'+s.ch+'章'+(s.ch>1?'・e'+ud:'・通常世界');$('b2').textContent='地層深度 '+s.depth;
+  $('cur').textContent=(s.ch>1?'所持金（e'+ud+' の世界）':'所持金（円）')+' ／ 地層深度 '+s.depth;
   const mtxt=fmt(s.money);$('money').textContent=mtxt;$('money').classList.toggle('long',mtxt.length>10);$('fos').textContent=fmt(s.fos);
   $('dpc').textContent=fmt(dig());$('aps').textContent=fmt(auto());
   const g=goal(),done=s.money>=g;
@@ -1056,7 +1227,7 @@ function render(){
     $('d'+i).textContent=['発掘量','自動発掘','売値'][i]+' ×1.26 / Lv ／ 価格 '+fmt(c,1);
     $('a'+i).style.width=(s.money>=c-1e-9?100:Math.max(0,100-(c-s.money)*25))+'%';
     $('sb'+i).disabled=s.lv[i]>=MAX||s.money<c-1e-9;
-    $('sbx'+i).disabled=$('sb'+i).disabled;
+    $('sbx'+i).disabled=$('sb'+i).disabled;$('sba'+i).disabled=$('sb'+i).disabled;
   });
   // ---- 追加機能の表示 ----
   $('dexCnt').textContent=dexCount()+'/'+FOSSILS.length;
