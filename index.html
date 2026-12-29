@@ -1068,9 +1068,10 @@ function render(){
   if($('dex').classList.contains('on')&&dexSigShown!==dexCount()+':'+s.rareN)renderDex();
 }
 function tick(now){
-  const dt=Math.min((now-last)/1000,1);last=now;
-  if(auto()>Z){s.fos=add(s.fos,auto()+Math.log10(dt));progress(0.02*dt);if(Math.random()<1e-4*dt)ammonite();if(Math.random()<0.012*dt*rareMul())grantRare(pickFossil())}
-  if(s.rp<rpCapLog())s.rp=Math.min(rpCapLog(),add(s.rp,rpRateLog()+Math.log10(dt)));
+  const dt=Math.max(0,Math.min((now-last)/1000,1));last=now;
+  if(s.rp!==s.rp)s.rp=Z;
+  if(dt>0&&auto()>Z){s.fos=add(s.fos,auto()+Math.log10(dt));progress(0.02*dt);if(Math.random()<1e-4*dt)ammonite();if(Math.random()<0.012*dt*rareMul())grantRare(pickFossil())}
+  if(dt>0&&s.rp<rpCapLog())s.rp=Math.min(rpCapLog(),add(s.rp,rpRateLog()+Math.log10(dt)));
   if(s.sale>0)s.sale=Math.max(0,s.sale-dt);
   if(s.sk.st==='off'){s.sk.q=Math.min(1,s.sk.q+(0.006+(auto()>Z?0.004:0))*dt);if(s.sk.q>=1)startSkel()}
   else skelAdd(dt*(0.25+(auto()>Z?0.45:0)));
