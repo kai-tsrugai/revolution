@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>化石レボリューション</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233b2c1e'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%F0%9F%A6%B4%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="回転する地層ディスクをタップして化石を掘り、買取屋で売って強化する放置系インクリメンタルゲーム。砂しぶきや星空の演出つきで、章が進むほど世界の色が変わる。化石図鑑、きょうりゅうの骨格発掘イベント、毎日のミッション、効果音とBGMつき。数字はe表記で1e1261568まで膨らむ全14章。クリッカーや放置ゲーに近い。">
+<meta name="claude:search" content="回転する地層ディスクをタップして化石を掘り、買取屋で売って強化する放置系インクリメンタルゲーム。砂しぶきや星空の演出つきで、章が進むほど世界の色が変わる。化石図鑑、きょうりゅうの骨格発掘イベント、毎日のミッション、効果音とBGM、転生（生まれかわり）つき。数字はe表記で1e1261568まで膨らむ全14章。クリッカーや放置ゲーに近い。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap">
 <style>
@@ -28,6 +28,7 @@ h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:26px;margi
 .hero small{color:var(--sub);font-size:12px;display:block}
 #money{font-family:"Dela Gothic One",sans-serif;font-size:clamp(26px,9vw,38px);word-break:break-all;line-height:1.2;
   background:linear-gradient(180deg,#fff7d6,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(255,200,80,.35))}
+#money.long{font-size:clamp(22px,6.6vw,28px)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .stat{padding:8px 6px;text-align:center;min-width:0}
 .stat small{display:block;color:var(--sub);font-size:11px}
@@ -178,6 +179,35 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sk-txt b{color:var(--gold)}
 .skd-rew{margin:6px 0 2px;text-align:left;font-size:13px;line-height:1.7}
 .skd-rew div{padding:6px 10px;margin:5px 0;border-radius:10px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.28)}
+/* ==== 転生（生まれかわり） ==== */
+.goal .gr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rb-chip{flex:none;font-size:11px;font-weight:900;line-height:1.5;padding:2px 9px;border-radius:999px;color:#ffe9a8;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.55);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rb-chip.ready{background:linear-gradient(180deg,#ffe08a,#f0a93a);color:#2a1600;border-color:#ffe9a8;animation:glowp 1.1s ease-in-out infinite}
+#rbGo,#rbcYes{background:linear-gradient(180deg,#ffe08a,#e59a2a);color:#2a1600;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+#rbGo:disabled{background:linear-gradient(180deg,#8a929c,#5c646d);color:#e9e6df;box-shadow:none}
+#next.rb{background:linear-gradient(180deg,#ffe08a,#e59a2a);box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 16px rgba(255,200,80,.55),inset 0 1px 0 rgba(255,255,255,.5);animation:glowp 1.3s ease-in-out infinite}
+.rb-lead{margin:2px 2px 8px;font-size:12.5px;line-height:1.6;color:#e6dfcd}
+.rb-lead b{color:var(--gold)}
+.rb-now{display:flex;gap:8px;margin:0 0 8px}
+.rb-n{flex:1;text-align:center;padding:7px 4px;border-radius:12px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.3)}
+.rb-n small{display:block;font-size:10.5px;color:var(--sub)}
+.rb-n b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:19px;color:var(--gold)}
+.rb-n b .u{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:13px;margin-left:2px}
+.rb-box{margin:6px 0;padding:7px 10px;border-radius:12px;font-size:12px;line-height:1.6}
+.rb-box h3{margin:0 0 2px;font-size:12px;font-weight:900}
+.rb-box p{margin:0}
+.rb-get{background:rgba(255,209,102,.13);border:1px solid rgba(255,209,102,.35)}
+.rb-get h3{color:#ffe9a8}.rb-get b{color:var(--gold)}
+.rb-lose{background:rgba(255,120,110,.1);border:1px solid rgba(255,120,110,.3)}
+.rb-lose h3{color:#ffa79f}
+.rb-keep{background:rgba(95,201,179,.1);border:1px solid rgba(95,201,179,.28)}
+.rb-keep h3{color:#8fe3d0}
+.rb-cond{margin:9px 2px 0;font-size:12px;line-height:1.6;color:var(--sub);text-align:center}
+.rb-btns{display:flex;gap:8px;margin-top:12px}
+.rb-btns button{flex:1}
+.rb-no{background:linear-gradient(180deg,#8a929c,#5c646d);color:#fff}
+.rb-big{font-family:"Dela Gothic One",sans-serif;font-size:52px;line-height:1.1;color:var(--gold);text-shadow:0 0 18px rgba(255,200,80,.5);margin:2px 0 4px}
+#rbc{z-index:72}
 </style>
 </head>
 <body>
@@ -192,7 +222,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="card stat"><small>⛏️ 1回の発掘</small><b id="dpc"></b></div>
   <div class="card stat"><small>👷 自動 / 秒</small><b id="aps"></b></div>
 </div>
-<div class="goal"><span id="goalT"></span><div class="bar"><i id="goalB"></i></div></div>
+<div class="goal"><div class="gr"><span id="goalT"></span><button class="rb-chip" id="rbBtn" type="button" aria-haspopup="dialog" aria-controls="rb">🌟 転生 0回</button></div><div class="bar"><i id="goalB"></i></div></div>
 <div class="nav2">
 <button id="dexBtn" type="button" aria-haspopup="dialog" aria-controls="dex"><span>📖 化石図鑑</span><span class="cnt" id="dexCnt">0/13</span></button>
 <button id="misBtn" type="button" aria-haspopup="dialog" aria-controls="mis"><span>📅 ミッション</span><span class="cnt" id="misCnt">0/3</span></button>
@@ -279,6 +309,34 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button class="m-wide" type="button" data-close="skdone">やったー！</button>
 </div>
 </div>
+<div id="rb" class="modal" role="dialog" aria-modal="true" aria-labelledby="rbTitle" aria-hidden="true">
+<div class="m-card">
+<div class="m-head"><h2 id="rbTitle">🌟 転生（てんせい）</h2><button class="c-x" type="button" data-close="rb" aria-label="閉じる">×</button></div>
+<p class="rb-lead">第1章から もういちど やりなおして、<b>ずっと残る パワー</b>を もらう しくみだよ！</p>
+<div class="rb-now"><div class="rb-n"><small>転生した回数</small><b><span id="rbCnt">0</span><span class="u">回</span></b></div><div class="rb-n"><small>いまの 転生ボーナス</small><b id="rbMul">×1.00</b></div></div>
+<div class="rb-box rb-get"><h3>🎁 もらえるもの</h3><p id="rbGet"></p></div>
+<div class="rb-box rb-lose"><h3>🔄 リセットされるもの</h3><p>章・所持金・化石・スコップ／従業員／買取屋のレベル・地層深度・骨格のすすみ具合</p></div>
+<div class="rb-box rb-keep"><h3>💎 そのまま のこるもの</h3><p>化石図鑑（と図鑑ボーナス）・転生ボーナス・転生した回数・音の設定・きょうのミッションの記録</p></div>
+<p class="rb-cond" id="rbCond"></p>
+<button class="m-wide" id="rbGo" type="button" disabled>🌟 転生する</button>
+</div>
+</div>
+<div id="rbc" class="modal" role="dialog" aria-modal="true" aria-labelledby="rbcTitle" aria-hidden="true">
+<div class="m-card" style="text-align:center">
+<h2 id="rbcTitle" class="m-title-big">🌟 ほんとうに 転生する？</h2>
+<p class="sk-txt" id="rbcTxt"></p>
+<div class="rb-btns"><button id="rbcNo" type="button" class="rb-no">やめる</button><button id="rbcYes" type="button">🌟 転生する</button></div>
+</div>
+</div>
+<div id="rbd" class="modal" role="dialog" aria-modal="true" aria-labelledby="rbdTitle" aria-hidden="true">
+<div class="m-card" style="text-align:center">
+<h2 id="rbdTitle" class="m-title-big">🌟 転生 かんせい！</h2>
+<div class="rb-big" id="rbdMul">×2.00</div>
+<p class="sk-txt">転生ボーナス！ これからは 発掘量と 売値が ずっと <b id="rbdMul2">×2.00</b> に なるよ。</p>
+<div class="skd-rew" id="rbdRew"></div>
+<button class="m-wide" type="button" data-close="rbd">第1章から がんばる！</button>
+</div>
+</div>
 <div id="found" aria-live="polite"><span class="fe" id="foundE">🪲</span><span class="ft"><b id="foundN"></b><small id="foundS"></small></span></div>
 <div id="toast"></div>
 <script>
@@ -290,7 +348,7 @@ const U=n=>n<2?0:308*Math.pow(2,n-2);
 const th=['多次元','全宇宙','次元の壁','物理定数','概念','境界侵食','特異点','絶対領域','神話創成','虚無','超超越'];
 const names=n=>n==1?['スコップ強化','従業員','買取屋強化']:n==2?['e308スコップ','e308従業員','e308買取屋']:n==3?['ビッグバン・スコップ','銀河従業員','ブラックホール買取屋']:th[n-4]?[th[n-4]+'スコップ',th[n-4]+'従業員',th[n-4]+'買取屋']:['?','?','?'];
 const ICONS=['⛏️','👷','💰'],B=[1,1.5,2];
-let s={ch:1,money:Z,fos:Z,lv:[0,0,0],prog:0,depth:0,sale:0},ang=0,last=performance.now();
+let s={ch:1,money:Z,fos:Z,lv:[0,0,0],prog:0,depth:0,sale:0,rb:0,rbT:''},ang=0,last=performance.now();
 try{const o=JSON.parse(localStorage.getItem('fossil-rev'));if(o&&o.lv)s=o}catch(e){}
 const $=id=>document.getElementById(id);
 const unit=()=>U(s.ch),hue=()=>(30+(s.ch-1)*25)%360;
@@ -361,6 +419,8 @@ function fixState(){
   ['money','fos'].forEach(k=>{if(typeof s[k]!=='number'||isNaN(s[k]))s[k]=Z});
   ['prog','depth','sale','digN','sellN','buyN','rareN'].forEach(k=>{if(typeof s[k]!=='number'||!isFinite(s[k]))s[k]=0});
   if(typeof s.snd!=='number')s.snd=1;
+  if(typeof s.rb!=='number'||!isFinite(s.rb)||s.rb<0)s.rb=0;s.rb=Math.floor(s.rb);
+  if(typeof s.rbT!=='string')s.rbT='';
   if(!s.col||typeof s.col!=='object'||Array.isArray(s.col))s.col={};
   FOSSILS.forEach(f=>{const v=s.col[f.id];if(typeof v!=='number'||!isFinite(v)||v<=0)delete s.col[f.id];else s.col[f.id]=Math.floor(v)});
   if(!s.sk||typeof s.sk!=='object'||Array.isArray(s.sk))s.sk={st:'off',p:0,q:.3,n:0};
@@ -374,10 +434,14 @@ function fixState(){
 }
 fixState();
 
+// ---- 転生（生まれかわり）ボーナス：発掘量と売値が ずっと ×2^転生回数 ----
+const RB_MUL=2;
+const rbMul=()=>Math.pow(RB_MUL,s.rb||0);
+const rbLog=()=>Math.log10(rbMul());
 const cost=i=>unit()+B[i]+CG*s.lv[i]+(s.sale>0?-0.699:0);
-const dig=()=>unit()+EF*s.lv[0]+colLog();
-const auto=()=>s.lv[1]>0?unit()+EF*s.lv[1]-0.3+colLog():Z;
-const sellL=()=>EF*s.lv[2]+s.depth*0.15;
+const dig=()=>unit()+EF*s.lv[0]+colLog()+rbLog();
+const auto=()=>s.lv[1]>0?unit()+EF*s.lv[1]-0.3+colLog()+rbLog():Z;
+const sellL=()=>EF*s.lv[2]+s.depth*0.15+rbLog();
 const goal=()=>unit()+GOAL;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3500)}
 
@@ -429,6 +493,11 @@ const Snd=(()=>{
   function misDoneS(){if(!en)return;const t=now();tone(784,t,.12,'triangle',.13);tone(1047,t+.11,.3,'triangle',.13);tone(1568,t+.22,.35,'sine',.075)}
   function ammoS(){if(!en)return;const t=now();[262,392,523,784,1047,1319].forEach((f,i)=>tone(f,t+i*.06,.3,'triangle',.11));noise(t,.5,.05,6000,2000,.7)}
   function chapterS(){if(!en)return;const t=now();tone(220,t,.5,'sine',.1,880);noise(t,.5,.05,2000,6000,.7)}
+  function rebornS(){if(!en)return;const t=now();
+    [262,330,392,523,659,784,1047,1319].forEach((f,i)=>tone(f,t+i*.07,.4,'triangle',.11));
+    [523,659,784,1047].forEach(f=>tone(f,t+.62,1.2,'triangle',.075));
+    tone(1568,t+.62,1.2,'sine',.05);tone(2093,t+.72,1.0,'sine',.035);
+    noise(t,.4,.08,300,3000,.6);noise(t+.5,1.0,.06,6000,1200,.7)}
   // ---- BGM（章ごとに雰囲気が変わる16ステップのループ） ----
   const MOODS=[
     {bpm:84,root:261.63,sc:[0,2,4,7,9],lead:[0,2,4,2, 7,4,2,-1, 4,2,0,2, 4,7,9,7],bass:[0,-1,-1,-1, 3,-1,-1,-1, 0,-1,-1,-1, 4,-1,-1,2],w:'triangle',lv:.06,bv:.085,bw:'sine',hat:0},
@@ -462,7 +531,7 @@ const Snd=(()=>{
   function unlock(){const c=ctx();if(!c)return;if(en&&!timer)startBgm(curCh)}
   function setEnabled(b){en=!!b;if(!b)stopBgm();else if(ac&&!timer)startBgm(curCh)}
   function setChapter(ch){curCh=ch;if(timer)startBgm(ch)}
-  return {dig:digS,sell:sellS,buy:buyS,tap:tapS,rare:rareS,skelFind:skelFindS,bone:boneS,skelDone:skelDoneS,misDone:misDoneS,ammonite:ammoS,chapter:chapterS,
+  return {dig:digS,sell:sellS,buy:buyS,tap:tapS,rare:rareS,skelFind:skelFindS,bone:boneS,skelDone:skelDoneS,misDone:misDoneS,ammonite:ammoS,chapter:chapterS,reborn:rebornS,
     unlock:unlock,setEnabled:setEnabled,setChapter:setChapter,stopBgm:stopBgm,resume:()=>{if(en&&ac&&!timer)startBgm(curCh)}};
 })();
 addEventListener('pointerdown',()=>Snd.unlock(),{capture:true});
@@ -587,7 +656,7 @@ function click(x,y){
 $('disc').addEventListener('pointerdown',e=>click(e.clientX,e.clientY));
 $('disc').addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();const r=$('disc').getBoundingClientRect();click(r.left+r.width/2,r.top+r.height/2)}});
 $('sell').onclick=()=>{sell();s.sellN++;s.day.sell++;Snd.sell();render()};
-$('next').onclick=()=>{s.ch++;s.money=U(s.ch);s.fos=Z;s.lv=[0,0,0];initStars();buildShops();Snd.chapter();Snd.setChapter(s.ch);render();toast('第'+s.ch+'章へ！ 世界の色が変わった')};
+$('next').onclick=()=>{if(s.ch>=14&&s.money>=goal()){openRb();return}s.ch++;s.money=U(s.ch);s.fos=Z;s.lv=[0,0,0];initStars();buildShops();Snd.chapter();Snd.setChapter(s.ch);render();toast('第'+s.ch+'章へ！ 世界の色が変わった')};
 function buy(i){
   const before=s.lv[i];
   while(s.lv[i]<MAX&&s.money>=cost(i)-1e-9){s.money=sub(s.money,cost(i));s.lv[i]++}
@@ -653,18 +722,65 @@ $('skdone').addEventListener('click',e=>{if(e.target===$('skdone'))closeM('skdon
 function updSnd(){const b=$('sndBtn');b.textContent=s.snd?'🎵 音ON':'🎵 音OFF';b.classList.toggle('off',!s.snd);b.setAttribute('aria-pressed',s.snd?'true':'false')}
 $('sndBtn').onclick=()=>{s.snd=s.snd?0:1;Snd.setEnabled(!!s.snd);updSnd();if(s.snd)Snd.tap();save()};
 
+// ================= 転生（生まれかわり） =================
+function rbReady(){return s.ch>=14&&s.money>=goal()}
+function updRbBtn(){
+  const b=$('rbBtn'),r=rbReady(),t=r?'🌟 転生できる！':'🌟 転生 '+s.rb+'回';
+  if(b.textContent!==t)b.textContent=t;
+  b.classList.toggle('ready',r);
+}
+function renderRb(){
+  $('rbCnt').textContent=s.rb;
+  $('rbMul').textContent='×'+rbMul().toFixed(2);
+  const nx=rbMul()*RB_MUL,go=$('rbGo');
+  $('rbGet').innerHTML='つぎの転生で <b>発掘量と 売値が ×'+nx.toFixed(2)+'</b> に なるよ！ 転生するたびに '+RB_MUL+'倍ずつ ふえていくよ。';
+  const r=rbReady();go.disabled=!r;
+  if(r){$('rbCond').innerHTML='<b style="color:var(--gold)">🌟 いま 転生できるよ！</b> 第14章を クリアしたから、いつでも 生まれかわれる。';go.textContent='🌟 転生する'}
+  else{$('rbCond').textContent='転生できるのは 第14章の 目標を クリアしたとき。 いまは 第'+s.ch+'章だよ。';go.textContent='まだ 転生できない'}
+}
+function openRb(){Snd.tap();renderRb();openM('rb')}
+function askRebirth(){
+  const nx=rbMul()*RB_MUL;
+  $('rbcTxt').innerHTML='第1章から もういちど はじまるよ。<br>所持金・化石・スコップ／従業員／買取屋のレベル・地層深度は リセットされるけど、<br>化石図鑑と <b style="color:var(--gold)">転生ボーナス ×'+nx.toFixed(2)+'</b> は のこるよ！';
+  Snd.tap();openM('rbc');
+}
+function doRebirth(){
+  s.rb=(s.rb||0)+1;s.rbT=todayKey();
+  s.ch=1;s.money=Z;s.fos=Z;s.lv=[0,0,0];s.prog=0;s.depth=0;s.sale=0;
+  s.sk.st='off';s.sk.p=0;s.sk.q=.3;
+  closeM('rbc');closeM('rb');
+  initStars();buildShops();Snd.setChapter(1);Snd.chapter();Snd.reborn();
+  burst(W/2,H/2,150,'#ffe27a');burst(W/2,H/2,90,'#ffd166');
+  render();save(true);
+  const m=rbMul(),ms='×'+m.toFixed(2);
+  $('rbdMul').textContent=ms;$('rbdMul2').textContent=ms;
+  $('rbdRew').innerHTML='<div>🌟 転生 <b>'+s.rb+'回目</b>！</div><div>💪 発掘量と 売値が ずっと <b>'+ms+'</b> に なった！</div><div>📖 化石図鑑（'+dexCount()+'/'+FOSSILS.length+'）と 図鑑ボーナスは そのまま！</div>';
+  openM('rbd');
+  toast('🌟 転生 '+s.rb+'回目！ ボーナス '+ms);
+}
+$('rbBtn').onclick=openRb;
+$('rbGo').onclick=()=>{if(rbReady())askRebirth()};
+$('rbcNo').onclick=()=>closeM('rbc');
+$('rbcYes').onclick=doRebirth;
+
 function render(){
   if(s.day.d!==todayKey()){s.day=newDay();dayCache=null;toast('🌅 あたらしい きょうのミッションが きたよ！');if($('mis').classList.contains('on'))renderMis()}
   const n=names(s.ch),ud=unit();
   document.documentElement.style.setProperty('--h',hue());
   $('b1').textContent='第'+s.ch+'章'+(s.ch>1?' ／ 通貨 e'+ud:' ／ 通常世界');$('b2').textContent='地層深度 '+s.depth;
   $('cur').textContent=s.ch>1?'所持金（e'+ud+' の世界）':'所持金（円）';
-  $('money').textContent=fmt(s.money);$('fos').textContent=fmt(s.fos);
+  const mtxt=fmt(s.money);$('money').textContent=mtxt;$('money').classList.toggle('long',mtxt.length>10);$('fos').textContent=fmt(s.fos);
   $('dpc').textContent=fmt(dig());$('aps').textContent=fmt(auto());
   const g=goal(),done=s.money>=g;
-  $('goalT').textContent='目標 '+fmt(g)+(s.ch==14&&done?' ― 全章クリア！ここから先は無限です':'');
+  const canRb=s.ch>=14&&done;
+  $('goalT').textContent='目標 '+fmt(g)+(s.ch==14&&done?' ― 全章クリア！':'');
   $('goalB').style.width=Math.max(0,Math.min(100,s.money<=Z?0:(s.money-ud)/GOAL*100))+'%';
-  $('next').disabled=!(done&&s.ch<14);
+  $('next').disabled=canRb?false:!(done&&s.ch<14);
+  const ntx=canRb?'🌟 転生する':'🚪 次の章へ';if($('next').textContent!==ntx)$('next').textContent=ntx;
+  $('next').classList.toggle('rb',canRb);
+  updRbBtn();
+  if(canRb&&!render.rbTold){render.rbTold=1;toast('🌟 全章クリア！ 「転生」できるようになったよ！');Snd.chapter()}
+  if(!canRb)render.rbTold=0;
   $('arc').setAttribute('stroke-dashoffset',728.8*(1-s.prog));
   $('sale').textContent=s.sale>0?'🔥 ÷5セール中 残り'+Math.ceil(s.sale)+'秒':'';
   n.forEach((t,i)=>{
