@@ -1231,7 +1231,7 @@ function render(){
   const n=names(s.ch),ud=unit();
   document.documentElement.style.setProperty('--h',hue());
   $('b1').textContent=chLabel(s.ch)+(s.ch>1?'・e'+uTxt(ud):'・通常世界');$('b2').textContent='地層深度 '+s.depth;
-  $('cur').textContent=(s.ch>1?'所持金（'+(s.ch>3?chTitle(s.ch)+'・':'')+'e'+uTxt(ud)+' の世界）':'所持金（円）')+' ／ 地層深度 '+s.depth;
+  $('cur').innerHTML=(s.ch>1?'所持金（'+(s.ch>3?chTitle(s.ch)+'・':'')+'e'+uTxt(ud)+' の世界）':'所持金（円）')+' ／ <span style="white-space:nowrap">地層深度 '+s.depth+'</span>';
   const mtxt=fmt(s.money);$('money').textContent=mtxt;$('money').classList.toggle('long',mtxt.length>10);
   const setStat=(id,v)=>{const e=$(id);e.textContent=v;e.classList.toggle('tiny',v.length>9)};setStat('fos',fmt(s.fos));setStat('dpc',fmt(dig()));setStat('aps',fmt(auto()));
   const g=goal(),done=s.money>=g,last=s.ch>=CH_MAX;
