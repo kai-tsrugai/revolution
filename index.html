@@ -33,6 +33,7 @@ h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:26px;margi
 .stat{padding:8px 6px;text-align:center;min-width:0}
 .stat small{display:block;color:var(--sub);font-size:11px}
 .stat b{font-size:14px;word-break:break-all}
+.stat b.tiny{font-size:clamp(10px,3.1vw,13px);letter-spacing:-.2px;white-space:nowrap}
 .goal{margin:12px 2px 0;font-size:12px;color:var(--sub)}
 .bar{height:10px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--g2),var(--gold))}
@@ -289,11 +290,12 @@ h1{font-size:32px;line-height:1.2;margin:2px 0 8px}
 .hero{padding:12px 14px}
 .hero small{font-size:14px}
 #money{font-size:clamp(32px,10.5vw,44px)}
-#money.long{font-size:clamp(24px,7.4vw,32px)}
+#money.long{font-size:clamp(18px,6.2vw,26px)}
 .stats{gap:8px;margin-top:10px}
 .stat{padding:8px 5px}
 .stat small{font-size:12.5px}
 .stat b{font-size:17px}
+.stat b.tiny{font-size:clamp(10px,3.1vw,13px);letter-spacing:-.2px;white-space:nowrap}
 .goal{font-size:14.5px;margin:10px 2px 0}
 .goal .gr{flex-wrap:wrap;gap:4px 8px}
 .rbs{flex-wrap:wrap;justify-content:flex-end}
@@ -302,7 +304,8 @@ h1{font-size:32px;line-height:1.2;margin:2px 0 8px}
 .stage{width:min(250px,68vw);margin:6px auto 4px}
 #sale{font-size:17px}
 button{font-size:16.5px;padding:13px 14px}
-.row{gap:10px;margin:8px 0 10px}
+.row{gap:10px;margin:8px 0 10px;flex-wrap:wrap}
+#nextRb{flex:1 0 100%;background:linear-gradient(180deg,#ffe08a,#e59a2a);box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 16px rgba(255,200,80,.55),inset 0 1px 0 rgba(255,255,255,.5);animation:glowp 1.3s ease-in-out infinite}
 .nav2{gap:8px;margin:10px 0 8px}
 .nav2 button{flex-direction:column;gap:3px;padding:9px 4px;font-size:clamp(12.5px,4.1vw,16px);line-height:1.25}
 .nav2 button>span:first-child{max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -448,7 +451,7 @@ button{font-size:16.5px;padding:13px 14px}
 <svg style="position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);transform:rotate(-90deg);pointer-events:none" viewBox="0 0 240 240"><circle cx="120" cy="120" r="116" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle id="arc" cx="120" cy="120" r="116" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" stroke-dasharray="728.8" stroke-dashoffset="728.8"/></svg>
 </div>
 <div id="sale"></div>
-<div class="row"><button id="sell">💰 買取屋で売る</button><button id="next" disabled>🚪 次の章へ</button></div>
+<div class="row"><button id="sell">💰 買取屋で売る</button><button id="next" disabled>🚪 次の章へ</button><button id="nextRb" type="button" style="display:none" aria-haspopup="dialog" aria-controls="rb">🌟 転生する</button></div>
 <div id="shops"></div>
 </main>
 <div id="amm"><div class="rays"></div><div class="atx"><span>🐚</span>アンモナイト！</div></div>
@@ -592,14 +595,24 @@ const Z=-1e18,MAX=5000,GOAL=308.25,SHOP_MUL=1.5,EF=Math.log10(SHOP_MUL),CG=0.22,
 const add=(a,b)=>a<-1e17?b:b<-1e17?a:Math.max(a,b)+Math.log10(1+Math.pow(10,Math.min(a,b)-Math.max(a,b)));
 const sub=(a,b)=>b<-1e17?a:a<=b?Z:a+Math.log10(1-Math.pow(10,b-a));
 const fmt=(L,up)=>{if(L<-1e17)return'0';if(L<6)return(up?Math.ceil(Math.pow(10,L)-1e-6):Math.floor(Math.pow(10,L)+1e-6)).toLocaleString();const e=Math.floor(L);return Math.pow(10,L-e).toFixed(2)+'e'+(e>=1e12?e.toExponential(1):e)};
-const U=n=>n<2?0:308*Math.pow(2,n-2);
+// 章は 第1章〜第1e9章（CH_MAX）まで。通貨の指数 U(n) は log10 の式で 計算して 桁あふれしない
+// 第1〜14章は これまでどおり 2倍ずつ（e308 → e616 → … → e1,261,568）。第15章からは 1章ごとに 指数 +log10(2)（お金が ×2）
+const CH_MAX=1e9,CH_OLD=14,U_OLD=308*Math.pow(2,CH_OLD-2);
+const U=n=>n<2?0:n<=CH_OLD?308*Math.pow(2,n-2):U_OLD+(n-CH_OLD)*Math.log10(2);
 const th=['多次元','全宇宙','次元の壁','物理定数','概念','境界侵食','特異点','絶対領域','神話創成','虚無','超超越'];
-const names=n=>n==1?['スコップ強化','従業員','買取屋強化']:n==2?['e308スコップ','e308従業員','e308買取屋']:n==3?['ビッグバン・スコップ','銀河従業員','ブラックホール買取屋']:th[n-4]?[th[n-4]+'スコップ',th[n-4]+'従業員',th[n-4]+'買取屋']:['?','?','?'];
+// 第15章から先の 章の名前は、宇宙っぽい 言葉の 組み合わせで 自動で つくる（同じ章は いつも 同じ名前）
+const CH_A=['銀河','星雲','時空','次元','超新星','量子','重力','暗黒','宇宙','銀河団','光速','虚数','星の海','大宇宙','多次元','超空間','異世界','プラズマ','中性子星','ワープ','タイム','パラレル','コスモ','アストロ'];
+const CH_B=['の果て','の向こう','の海','の迷宮','の階段','の扉','の王座','の嵐','の記憶','の心臓','の回廊','の地平','の交差','の楽園','の砂漠','の結晶','の影','の歌'];
+const CH_C=['','・極','・超','・真','・終','・始','・零','・王','・神','・∞'];
+const chTitle=n=>{if(n<=CH_OLD)return th[n-4]||'';let i=n-15;const a=CH_A[i%CH_A.length];i=Math.floor(i/CH_A.length);const b=CH_B[i%CH_B.length];i=Math.floor(i/CH_B.length);return a+b+CH_C[i%CH_C.length]};
+const names=n=>{if(n==1)return['スコップ強化','従業員','買取屋強化'];if(n==2)return['e308スコップ','e308従業員','e308買取屋'];if(n==3)return['ビッグバン・スコップ','銀河従業員','ブラックホール買取屋'];const t=chTitle(n);return[t+'スコップ',t+'従業員',t+'買取屋']};
 const ICONS=['⛏️','👷','💰'],B=[1,1.5,2];
 let s={ch:1,money:Z,fos:Z,lv:[0,0,0],prog:0,depth:0,sale:0,rb:0,rbT:'',rbL:0,asc:0},ang=0,last=performance.now();
 try{const o=JSON.parse(localStorage.getItem('fossil-rev'));if(o&&o.lv)s=o}catch(e){}
 const $=id=>document.getElementById(id);
 const unit=()=>U(s.ch),hue=()=>(30+(s.ch-1)*25)%360;
+const uTxt=u=>u<1e12?Math.floor(u+1e-9).toLocaleString():fmt(u); // 指数の見せ方（第1e9章でも 読みやすく。fmt の指数と そろえる）
+const chLabel=n=>n>=CH_MAX?'第1e9章':n<1e6?'第'+n+'章':'第'+n.toLocaleString()+'章'; // 第1e9章だけ 短く 表示
 
 // ================= 化石図鑑 =================
 // r: 0=ふつう 1=レア 2=スーパーレア 3=でんせつ ／ w: 出やすさの重み
@@ -668,7 +681,7 @@ const mDone=m=>(s.day[m.t]||0)>=m.g;
 function fixState(){
   if(!Array.isArray(s.lv)||s.lv.length<3)s.lv=[0,0,0];
   s.lv=[0,1,2].map(i=>typeof s.lv[i]==='number'&&isFinite(s.lv[i])&&s.lv[i]>=0?s.lv[i]:0);
-  if(typeof s.ch!=='number'||!isFinite(s.ch)||s.ch<1)s.ch=1;s.ch=Math.floor(s.ch);
+  if(typeof s.ch!=='number'||!isFinite(s.ch)||s.ch<1)s.ch=1;s.ch=Math.floor(s.ch);if(s.ch>CH_MAX)s.ch=CH_MAX;
   ['money','fos'].forEach(k=>{if(typeof s[k]!=='number'||isNaN(s[k]))s[k]=Z});
   ['prog','depth','sale','digN','sellN','buyN','rareN'].forEach(k=>{if(typeof s[k]!=='number'||!isFinite(s[k]))s[k]=0});
   if(typeof s.snd!=='number')s.snd=1;
@@ -942,7 +955,8 @@ function click(x,y){
 $('disc').addEventListener('pointerdown',e=>click(e.clientX,e.clientY));
 $('disc').addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();const r=$('disc').getBoundingClientRect();click(r.left+r.width/2,r.top+r.height/2)}});
 $('sell').onclick=()=>{sell();s.sellN++;s.day.sell++;Snd.sell();render()};
-$('next').onclick=()=>{if(s.ch>=14&&s.money>=goal()){openRb();return}s.ch++;s.money=U(s.ch);s.fos=Z;s.lv=[0,0,0];initStars();buildShops();Snd.chapter();Snd.setChapter(s.ch);render();toast('第'+s.ch+'章へ！ 世界の色が変わった')};
+$('next').onclick=()=>{if(s.ch>=CH_MAX||s.money<goal())return;s.ch++;s.money=U(s.ch);s.fos=Z;s.lv=[0,0,0];initStars();buildShops();Snd.chapter();Snd.setChapter(s.ch);render();toast(chLabel(s.ch)+'へ！ 世界の色が変わった')};
+$('nextRb').onclick=openRb;
 function buyMany(i,n){
   const before=s.lv[i];
   for(let k=0;k<n&&s.lv[i]<MAX&&s.money>=cost(i)-1e-9;k++){s.money=sub(s.money,cost(i));s.lv[i]++}
@@ -1023,10 +1037,10 @@ function renderRb(){
   const f=rbFactor(s.ch),nx=rbMul()*f;
   $('rbCnt').textContent=s.rb;
   $('rbMul').textContent=mulTxt(rbMul());
-  $('rbGet').innerHTML='つぎの転生（第'+s.ch+'章クリア）で <b>発掘量と 売値が '+mulTxt(nx)+'</b> に なるよ！ いまの '+mulTxt(rbMul())+' に <b>×'+f.toFixed(2)+'</b> が かけ算されるんだ。章が進むほど ボーナスが 大きくなるよ（第1章 ×1.50 〜 第14章 ×2.00）。';
+  $('rbGet').innerHTML='つぎの転生（'+chLabel(s.ch)+'クリア）で <b>発掘量と 売値が '+mulTxt(nx)+'</b> に なるよ！ いまの '+mulTxt(rbMul())+' に <b>×'+f.toFixed(2)+'</b> が かけ算されるんだ。章が進むほど ボーナスが 大きくなるよ（第1章 ×1.50 〜 第14章 ×2.00、第15章から先も ×2.00）。';
   const r=rbReady(),go=$('rbGo');go.disabled=!r;
-  if(r){$('rbCond').innerHTML='<b style="color:var(--gold)">🌟 いま 転生できるよ！</b> 第'+s.ch+'章の 目標を クリアしたから、いつでも 生まれかわれる。';go.textContent='🌟 転生する'}
-  else{$('rbCond').textContent='転生できるのは、いまの章の 目標を クリアしたとき。 いまは 第'+s.ch+'章だよ。';go.textContent='まだ 転生できない'}
+  if(r){$('rbCond').innerHTML='<b style="color:var(--gold)">🌟 いま 転生できるよ！</b> '+chLabel(s.ch)+'の 目標を クリアしたから、いつでも 生まれかわれる。';go.textContent='🌟 転生する'}
+  else{$('rbCond').textContent='転生できるのは、いまの章の 目標を クリアしたとき。 いまは '+chLabel(s.ch)+'だよ。';go.textContent='まだ 転生できない'}
 }
 function openRb(){Snd.tap();renderRb();openM('rb')}
 function askRebirth(){
@@ -1083,7 +1097,7 @@ function doAscend(){
   render();save(true);
   const ms=mulTxt(ascMul());
   $('ascdMul').textContent=ms;$('ascdMul2').textContent=ms;
-  $('ascdRew').innerHTML='<div>🐚 アセンション <b>'+s.asc+'回目</b>！</div><div>💪 発掘量・自動発掘・売値が ずっと <b>'+ms+'</b> に なった！</div><div>🗺️ 第'+s.ch+'章・所持金・化石図鑑は そのまま！</div>';
+  $('ascdRew').innerHTML='<div>🐚 アセンション <b>'+s.asc+'回目</b>！</div><div>💪 発掘量・自動発掘・売値が ずっと <b>'+ms+'</b> に なった！</div><div>🗺️ '+chLabel(s.ch)+'・所持金・化石図鑑は そのまま！</div>';
   openM('ascd');
   toast('🐚 アセンション '+s.asc+'回目！ ボーナス '+ms);
 }
@@ -1216,20 +1230,23 @@ function render(){
   if(s.day.d!==todayKey()){s.day=newDay();dayCache=null;toast('🌅 あたらしい きょうのミッションが きたよ！');if($('mis').classList.contains('on'))renderMis()}
   const n=names(s.ch),ud=unit();
   document.documentElement.style.setProperty('--h',hue());
-  $('b1').textContent='第'+s.ch+'章'+(s.ch>1?'・e'+ud:'・通常世界');$('b2').textContent='地層深度 '+s.depth;
-  $('cur').textContent=(s.ch>1?'所持金（e'+ud+' の世界）':'所持金（円）')+' ／ 地層深度 '+s.depth;
-  const mtxt=fmt(s.money);$('money').textContent=mtxt;$('money').classList.toggle('long',mtxt.length>10);$('fos').textContent=fmt(s.fos);
-  $('dpc').textContent=fmt(dig());$('aps').textContent=fmt(auto());
-  const g=goal(),done=s.money>=g;
-  const canRb=s.ch>=14&&done;
-  $('goalT').textContent='目標 '+fmt(g)+(s.ch==14&&done?' ― 全章クリア！':'');
+  $('b1').textContent=chLabel(s.ch)+(s.ch>1?'・e'+uTxt(ud):'・通常世界');$('b2').textContent='地層深度 '+s.depth;
+  $('cur').textContent=(s.ch>1?'所持金（'+(s.ch>3?chTitle(s.ch)+'・':'')+'e'+uTxt(ud)+' の世界）':'所持金（円）')+' ／ 地層深度 '+s.depth;
+  const mtxt=fmt(s.money);$('money').textContent=mtxt;$('money').classList.toggle('long',mtxt.length>10);
+  const setStat=(id,v)=>{const e=$(id);e.textContent=v;e.classList.toggle('tiny',v.length>9)};setStat('fos',fmt(s.fos));setStat('dpc',fmt(dig()));setStat('aps',fmt(auto()));
+  const g=goal(),done=s.money>=g,last=s.ch>=CH_MAX;
+  const canRb=s.ch>=RB_CH&&done;
+  $('goalT').textContent='目標 '+fmt(g)+(last&&done?' ― 全章クリア！':'');
   $('goalB').style.width=Math.max(0,Math.min(100,s.money<=Z?0:(s.money-ud)/GOAL*100))+'%';
-  $('next').disabled=canRb?false:!(done&&s.ch<14);
-  const ntx=canRb?'🌟 転生する':'🚪 次の章へ';if($('next').textContent!==ntx)$('next').textContent=ntx;
-  $('next').classList.toggle('rb',canRb);
+  $('next').disabled=!(done&&!last);
+  const ntx=last?(done?'🏁 全章クリア！':'🚪 次の章へ'):'🚪 次の章へ';if($('next').textContent!==ntx)$('next').textContent=ntx;
+  $('next').classList.remove('rb');
+  // 第14章から先は「🚪 次の章へ」と「🌟 転生する」の 両方を えらべる
+  $('nextRb').style.display=canRb?'':'none';$('nextRb').disabled=!canRb;
+  const rb2t='🌟 転生する（×'+rbFactor(s.ch).toFixed(2)+'）';if($('nextRb').textContent!==rb2t)$('nextRb').textContent=rb2t;
   updRbBtn();updAscBtn();
   $('rpCnt').textContent=fmt(s.rp);if($('lab').classList.contains('on'))renderLab();
-  if(rbReady()&&!render.rbTold){render.rbTold=1;toast(s.ch>=14?'🌟 全章クリア！ 「転生」できるようになったよ！':'🌟 第'+s.ch+'章クリア！ 「🚪 次の章へ」か「🌟 転生」を えらべるよ！');Snd.chapter()}
+  if(rbReady()&&!render.rbTold){render.rbTold=1;toast(last?'🏁 全章クリア！ おめでとう！ ここが さいごの章だよ！':'🌟 '+chLabel(s.ch)+'クリア！ 「🚪 次の章へ」か「🌟 転生」を えらべるよ！');Snd.chapter()}
   if(!rbReady())render.rbTold=0;
   if(ascReady()&&!render.ascTold){render.ascTold=1;toast('🐚 レベルが MAX！ 「アセンション」できるようになったよ！')}
   if(!ascReady())render.ascTold=0;
@@ -1239,7 +1256,7 @@ function render(){
     let nm=t;if(s.ch==1&&i==1)nm=['バイト','考古学者','重機'][Math.min(2,Math.floor(s.lv[1]/100))]+'を雇う';
     const c=cost(i);
     $('n'+i).textContent=nm+'  Lv.'+s.lv[i]+(s.lv[i]>=MAX?'（MAX）':'');
-    $('d'+i).textContent=['発掘量','自動発掘','売値'][i]+' ×1.50 / Lv（いま '+mulLogTxt(EF*s.lv[i])+'） ／ 価格 '+fmt(c,1);
+    $('d'+i).innerHTML=['発掘量','自動発掘','売値'][i]+' ×1.50 / Lv（いま '+mulLogTxt(EF*s.lv[i])+'） ／ <span style="white-space:nowrap">価格 '+fmt(c,1)+'</span>';
     $('a'+i).style.width=(s.money>=c-1e-9?100:Math.max(0,100-(c-s.money)*25))+'%';
     $('sb'+i).disabled=s.lv[i]>=MAX||s.money<c-1e-9;
     $('sbx'+i).disabled=$('sb'+i).disabled;$('sba'+i).disabled=$('sb'+i).disabled;
