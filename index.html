@@ -20,6 +20,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:110px;z-ind
   -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
 main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:16px 14px 60px}
 /* 楽天広告: ゲームのいちばん上に固定寸法の控えめな枠 */
+.ads-fixed{position:sticky;top:0;z-index:30;width:100%;display:flex;flex-direction:column;align-items:center;background:rgba(27,19,10,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ad-wrap{position:relative;z-index:2;width:100%;padding-top:calc(4px + env(safe-area-inset-top,0px));display:flex;justify-content:center}
 .ad-slot{width:min(320px,100vw);height:48px;overflow:hidden;line-height:0;text-align:center;border-radius:6px;background:rgba(0,0,0,.12)}
 /* 忍者AdMax: 楽天とは別のスマホ向けインライン広告枠 */
@@ -428,6 +429,7 @@ button{font-size:16.5px;padding:13px 14px}
 </head>
 <body>
 <canvas id="bg"></canvas><canvas id="fx"></canvas>
+<div class="ads-fixed" aria-label="画面上部に固定した広告">
 <div class="ad-wrap" aria-label="広告"><div class="ad-slot">
 <script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="57d4969b.276ad1ad.57d4969c.c7cf8c3a";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="320x48";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1798885142053";</script>
 <script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
@@ -437,6 +439,7 @@ button{font-size:16.5px;padding:13px 14px}
 <script src="https://adm.shinobi.jp/s/4d6347f9360d49f1f42f04d47279a696"></script>
 <!-- admax -->
 </div></div>
+</div>
 <main>
 <h1>化石レボリューション</h1>
 <div class="badges"><span class="badge" id="b1"></span><span class="badge" id="b2"></span><button class="badge snd" id="sndBtn" type="button" aria-pressed="true" aria-label="音のオン・オフ">🎵 音ON</button><button id="creatorBtn" class="creator-btn" type="button" aria-haspopup="dialog" aria-controls="creator" aria-label="ゲームの制作者"><img src="images/soramaru_games_logo.png" alt="" width="23" height="23" aria-hidden="true"><span>🎨 制作者</span></button></div>
